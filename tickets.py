@@ -1,0 +1,164 @@
+import base64,re,asyncio
+from fastapi import APIRouter,Request,WebSocket,WebSocketDisconnect,Response,Depends,HTTPException
+from sqlalchemy import func
+from db import Ticket,User,Message,Rating,Notification,Attachment,Audit,Session,now,connection,ORIGIN,Article,Settings
+from auth import session,public,audit,require,field
+
+router=APIRouter()
+
+def get_ticket(db,u,i):
+    t=db.get(Ticket,i) if type(i)==int else None
+    require(t and (u.role!="customer" or t.customer==u.id),"Ticket unavailable.",404)
+    return t
+
+def unpack(d):
+    name=field(d,"filename",90)
+    require(re.fullmatch(r"[\w .()-]+\.(?:pdf|txt|md|jpg|jpeg|png)",name,re.I),"Choose a PDF, text, Markdown, JPG or PNG file.",422)
+    try:
+        data=base64.b64decode(d["data"],validate=True)
+        require(0<len(data)<=3145728)
+        ext=name.rsplit(".",1)[1].lower()
+        if ext in ("txt","md"):
+            require("\x00" not in data.decode())
+        else:
+            require(data.startswith(dict(pdf=b"%PDF-",png=b"\x89PNG\r\n\x1a\n",jpg=b"\xff\xd8\xff",jpeg=b"\xff\xd8\xff")[ext]))
+    except Exception:
+        raise HTTPException(422,"Invalid file or size above 3 MB.")
+    return name,data
+
+@router.get("/api/files/{i}")
+def attachment(i:int,request:Request,db=Depends(connection)):
+    _,u=session(db,request)
+    f=db.get(Attachment,i)
+    require(u and f)
+    m=db.get(Message,f.message)
+    get_ticket(db,u,m.ticket)
+    require(not m.internal or u.role!="customer")
+    from urllib.parse import quote
+    return Response(f.data,media_type="application/octet-stream",headers={"Content-Disposition":"attachment; filename*=UTF-8''"+quote(f.name)})
+
+def alert(db,u,t,label,internal=False):
+    targets=[x.id for x in db.query(User).filter(User.role!="customer")]
+    if not internal:
+        targets.append(t.customer)
+    for uid in set(targets)-{u.id}:
+        db.add(Notification(user=uid,ticket=t.id,text=f"#{t.id} · {label}"))
+
+def message(db,t,u,d,internal=False):
+    body=field(d,"body",6000)
+    m=Message(ticket=t.id,author=u.id,body=body,internal=internal)
+    db.add(m)
+    db.flush()
+    if d.get("filename"):
+        name,data=unpack(d)
+        db.add(Attachment(name=name,data=data,message=m.id))
+    t.updated=now()
+    if not internal:
+        if u.role=="customer":
+            t.status="Open"
+            if re.search(r"refund|chargeback|cancel|delete|change.*(account|email|plan)|close.*account",body,re.I):
+                t.approval="Pending"
+        elif not t.first_reply:
+            t.first_reply=now()
+    alert(db,u,t,"Internal note" if internal else t.subject,internal)
+    return m
+
+def new_ticket(db,u,d):
+    require(u.role=="customer")
+    t=Ticket(customer=u.id,subject=field(d,"subject",120))
+    db.add(t)
+    db.flush()
+    message(db,t,u,d)
+    audit(db,u,f"Created ticket #{t.id}")
+    return {"id":t.id}
+
+def change(db,u,action,d):
+    if action=="read":
+        db.query(Notification).filter_by(user=u.id).update({"seen":True})
+        return {}
+    if action=="ticket":
+        return new_ticket(db,u,d)
+    if action=="rate":
+        m=db.get(Message,d.get("id"))
+        require(u.role=="customer" and m and not m.internal and m.author!=u.id and d.get("score") in (-1,1))
+        if m.ticket:
+            get_ticket(db,u,m.ticket)
+        else:
+            require(any(x.get("owner")==u.id for x in m.sources))
+        r=db.query(Rating).filter_by(message=m.id,user=u.id).first() or Rating(message=m.id,user=u.id)
+        r.score=d["score"]
+        db.add(r)
+        return {}
+    t=get_ticket(db,u,d.get("id"))
+    if action=="reply":
+        internal=d.get("internal") is True
+        require(not internal or u.role!="customer")
+        message(db,t,u,d,internal)
+    elif action=="update":
+        require(u.role!="customer")
+        for key,allowed in dict(priority=["Low","Normal","High","Urgent"],status=["Open","Pending","Resolved"],approval=["Approved","Declined"]).items():
+            if key in d:
+                require(d[key] in allowed,"Invalid "+key,422)
+                if key=="approval":
+                    require(t.approval=="Pending")
+                if key=="status" and d[key]=="Resolved":
+                    require(t.approval!="Pending","Review the request before resolving.",409)
+                setattr(t,key,d[key])
+                audit(db,u,f"#{t.id} {key} → {d[key]}")
+        if "agent" in d:
+            a=d["agent"]
+            require(a is None or (type(a)==int and db.query(User).filter(User.id==a,User.role!="customer").first()))
+            t.agent=a
+            audit(db,u,f"#{t.id} assigned to {a or 'nobody'}")
+        t.updated=now()
+        alert(db,u,t,"Ticket updated")
+    return {"id":t.id}
+
+def state(db,u):
+    staff=u.role!="customer"
+    tickets=db.query(Ticket)
+    if not staff:
+        tickets=tickets.filter_by(customer=u.id)
+    rows=tickets.order_by(Ticket.updated.desc(),Ticket.id.desc()).all()
+    query=db.query(Message).filter(Message.ticket.in_([t.id for t in rows]))
+    if not staff:
+        query=query.filter(Message.internal==False)
+    messages=query.order_by(Message.id).all()
+    ratings={r.message:r.score for r in db.query(Rating).filter_by(user=u.id)}
+    files={m:dict(id=i,name=n) for i,m,n in db.query(Attachment.id,Attachment.message,Attachment.name).filter(Attachment.message.in_([x.id for x in messages]))}
+    people=db.query(User).filter_by(verified=True).all() if staff else [u]
+    data=dict(tickets=rows,people=[public(x) for x in people],
+        messages=[dict(id=m.id,ticket=m.ticket,author=m.author,name=db.get(User,m.author).name if m.author else "Relay",body=m.body,internal=m.internal,created=m.created,file=files.get(m.id),score=ratings.get(m.id)) for m in messages],
+        notifications=db.query(Notification).filter_by(user=u.id).order_by(Notification.id.desc()).limit(40).all(),
+        articles=db.query(Article).order_by(Article.updated.desc()).all(),
+        mock=db.get(Settings,1).provider=="Mock")
+    if u.role=="admin":
+        data.update(audit=db.query(Audit).order_by(Audit.id.desc()).limit(200).all(),settings=db.get(Settings,1))
+    return data
+
+@router.get("/api/state")
+def workspace(request:Request,db=Depends(connection)):
+    _,u=session(db,request)
+    require(u,"Session expired.",401)
+    return state(db,u)
+
+@router.websocket("/api/events")
+async def updates(ws:WebSocket):
+    if ws.headers.get("origin")!=ORIGIN:
+        return await ws.close()
+    await ws.accept()
+    last=None
+    try:
+        while True:
+            with Session() as db:
+                _,u=session(db,ws)
+                if not u:
+                    return await ws.close(code=4401)
+                cursor=db.query(func.max(Notification.id)).filter_by(user=u.id).scalar() or 0
+            if last!=cursor:
+                await ws.send_json({"revision":cursor})
+                last=cursor
+            await asyncio.sleep(2)
+    except (WebSocketDisconnect,RuntimeError,OSError):
+        pass
+

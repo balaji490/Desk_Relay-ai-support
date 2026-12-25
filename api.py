@@ -59,7 +59,12 @@ def command(action:str,d:dict,request:Request,response:Response,db=Depends(conne
     return result
 
 def dispatch(db,u,s,action,d,response):
+    if action in ("ticket","update","reply","read","rate"):
+        return change(db,u,action,d)
     return account(db,u,s,action,d,response)
+
+from tickets import router,change
+app.include_router(router)
 
 app.mount("/assets", StaticFiles(directory="dist/assets",check_dir=False))
 @app.get("/{path:path}")
@@ -67,3 +72,4 @@ def spa(path:str):
     if path.startswith("api/"):
         raise HTTPException(404)
     return FileResponse("dist/index.html")
+

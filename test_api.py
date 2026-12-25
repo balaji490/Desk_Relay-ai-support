@@ -36,3 +36,17 @@ def test_links():
     assert client.post("/api/reset",json=dict(token=link.split("#")[1],password="a-new-password")).is_success
     assert client.post("/api/login",json=data).status_code==401
 
+def test_ticket_security():
+    a=signed("agent")
+    c=signed("customer")
+    data=dict(body="Refund my order",subject="Order help")
+    i=c.post("/api/ticket",json=data).json()["id"]
+    assert c.post("/api/update",json=dict(id=i,status="Resolved")).status_code==403
+    assert a.post("/api/update",json=dict(id=i,status="Resolved")).status_code==409
+    assert a.post("/api/update",json=dict(id=i,approval="Approved")).is_success
+    assert a.post("/api/reply",json=dict(id=i,body="Private info",internal=True)).is_success
+    assert "Private info" not in c.get("/api/state").text
+    assert "Private info" in a.get("/api/state").text
+    assert c.post("/api/reply",json=dict(id=i,body="bad",filename="a.png",data="YQ==")).status_code==422
+    with c.websocket_connect("/api/events",headers={"origin":ORIGIN}) as ws:
+        assert "revision" in ws.receive_json()
