@@ -132,6 +132,9 @@ def state(db,u):
         notifications=db.query(Notification).filter_by(user=u.id).order_by(Notification.id.desc()).limit(40).all(),
         articles=db.query(Article).order_by(Article.updated.desc()).all(),
         mock=db.get(Settings,1).provider=="Mock")
+    if not staff:
+        history=db.query(Message).filter(Message.ticket==None,(Message.author==u.id)|(Message.author==None)).order_by(Message.id).all()
+        data["history"]=[dict(id=m.id,body=m.body,source=m.sources[0] if m.sources else None,mine=bool(m.author),score=ratings.get(m.id)) for m in history if m.author==u.id or (m.sources and m.sources[0].get("owner")==u.id)][-60:]
     if u.role=="admin":
         data.update(audit=db.query(Audit).order_by(Audit.id.desc()).limit(200).all(),settings=db.get(Settings,1))
     return data
@@ -161,4 +164,5 @@ async def updates(ws:WebSocket):
             await asyncio.sleep(2)
     except (WebSocketDisconnect,RuntimeError,OSError):
         pass
+
 

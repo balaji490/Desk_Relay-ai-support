@@ -61,6 +61,9 @@ def command(action:str,d:dict,request:Request,response:Response,db=Depends(conne
 def dispatch(db,u,s,action,d,response):
     if action in ("ticket","update","reply","read","rate"):
         return change(db,u,action,d)
+    if action in ("chat","suggest","models"):
+        from assistant import answer
+        return answer(db,u,action,d)
     return account(db,u,s,action,d,response)
 
 from tickets import router,change
@@ -72,4 +75,5 @@ def spa(path:str):
     if path.startswith("api/"):
         raise HTTPException(404)
     return FileResponse("dist/index.html")
+
 
