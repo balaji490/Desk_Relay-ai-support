@@ -24,7 +24,7 @@ export function Analytics(){
  const replies=tickets.filter((t:Row)=>t.first_reply)
  const percent=(a:number,b:number)=>b?Math.round(a/b*100)+'%':'—'
  const stats=[['Tickets',tickets.length],['AI resolution',percent(s.answered,s.total)],['First response',replies.length?Math.round(replies.reduce((n:number,t:Row)=>n+t.first_reply-t.created,0)/60/replies.length)+' min':'—'],['Helpful ratings',percent(s.ratings.filter((n:number)=>n>0).length,s.ratings.length)],['AI cost · est.','$'+s.cost.toFixed(4)]]
- return <div className="stack"><Header title="Analytics" sub="All-time support performance"/><div className="metrics">{stats.map(([k,v])=><div className="panel" key={k}><small>{k}</small><h2>{v}</h2></div>)}</div><section className="panel stack"><h3>Ticket volume · last 7 days</h3><ResponsiveContainer width="100%" height={260}><BarChart data={days}><CartesianGrid vertical={false} stroke="#ddd6ca"/><XAxis dataKey="name"/><YAxis width={28} allowDecimals={false}/><Tooltip cursor={{fill:'#f4efe6'}}/><Bar dataKey="tickets" fill="#1f4d3a" radius={[6,6,0,0]}/></BarChart></ResponsiveContainer></section><p>AI resolution counts questions answered without immediate handoff. First response is the average time to a public staff reply. Costs use your configured blended token price and exclude embeddings.</p></div>
+ return <div className="stack"><Header title="Analytics" sub="All-time support performance"/><div className="metrics">{stats.map(([k,v])=><div className="panel" key={k}><small>{k}</small><h2>{v}</h2></div>)}</div><section className="panel stack"><h3>Ticket volume · last 7 days</h3><ResponsiveContainer width="100%" height={260} debounce={30}><BarChart data={days}><CartesianGrid vertical={false} stroke="#ddd6ca"/><XAxis dataKey="name"/><YAxis width={28} allowDecimals={false}/><Tooltip cursor={{fill:'#f4efe6'}}/><Bar isAnimationActive={false} dataKey="tickets" fill="#1f4d3a" radius={[6,6,0,0]}/></BarChart></ResponsiveContainer></section><p>AI resolution counts questions answered without immediate handoff. First response is the average time to a public staff reply. Costs use your configured blended token price and exclude embeddings.</p></div>
 }
 export function Profile(){
  const {user,run,logout}=useApp()
@@ -57,3 +57,5 @@ export function Widget(){
  const {notify}=useApp()
  return <div className="stack"><Header title="Chat widget" sub="Embed on your site. Visitors sign in to open a private support chat."/><textarea readOnly value={code} aria-label="Embed code" rows={5}/><Btn className="primary" onClick={()=>navigator.clipboard.writeText(code).then(()=>notify('Copied')).catch(()=>notify('Select the code to copy it manually.'))}>Copy embed code</Btn><iframe title="Widget preview" src="/widget" width="360" height="560" className="max-w-full"/></div>
 }
+
+

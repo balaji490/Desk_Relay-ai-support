@@ -55,7 +55,7 @@ export function Conversation({id,state}:{id?:number,state:any}){
  }
  async function suggest(){
  const r=await run('suggest',{id})
- if(r){set(r.body);save(r.body);toggle(false);notify(r.uncertain?'No matching source. Review this holding reply.':'Review and edit the draft before sending.')}
+ if(r){set(r.body);save(r.body);toggle(false);if(r.uncertain)notify('No matching source. Review this holding reply.')}
  }
  return <div className="stack"><Link to={staff?'/inbox':'/tickets'}>Back to {staff?'inbox':'my tickets'}</Link>
  <Header title={t?t.subject:'New ticket'} sub={t?'#'+id+' · '+t.status+' · '+t.priority+' priority':'Send your question to our support team.'}/>
@@ -71,4 +71,5 @@ export function Conversation({id,state}:{id?:number,state:any}){
  {draft&&<small>Edit the suggested reply before sending.</small>}
  <div className="line wrap"><Attach file={file} set={attach}/><Btn type="submit" className="primary" icon={Send} disabled={busy||!body.trim()||body.trim()===draft.trim()}>{note?'Save note':t?'Send reply':'Submit ticket'}</Btn></div></form></div>
 }
+
 

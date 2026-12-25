@@ -19,7 +19,7 @@ export function Btn({icon:Icon,label,children,className='',...props}:ButtonHTMLA
 export function Modal({title,close,children}:{title:string,close:()=>void,children:ReactNode}){
  const {toast}=useApp()
  const ref=useRef<HTMLDialogElement>(null)
- useEffect(()=>{const d=ref.current!;d.showModal();return()=>d.close()},[])
+ useEffect(()=>{const d=ref.current!;d.showModal();d.querySelector('input')?.focus();return()=>d.close()},[])
  return <dialog ref={ref} onCancel={close} aria-label={title} onClick={e=>{if(e.target===ref.current)close()}}><div className="pad stack"><div className="line"><h2>{title}</h2><Btn icon={X} label="Close" onClick={close}/></div>{children}{toast&&<p role="status">{toast}</p>}</div></dialog>
 }
 export function Password({fresh=false}){
@@ -41,5 +41,6 @@ export function Header({title,sub,children}:{title:string,sub?:string,children?:
  return <header className="line wrap"><div><h1>{title}</h1>{sub&&<p>{sub}</p>}</div>{children}</header>
 }
 export function Empty({text}:{text:string}){return <div className="empty"><div className="papers" aria-hidden/><h3>{text}</h3></div>}
+
 
 
