@@ -36,15 +36,14 @@ export function Landing(){
  const {user}=useApp(),[menu,set]=useState(false)
  const dest=user?home(user.role):'/signup',cta=user?'Open workspace':'Get started'
  return <div className="landing"><header className="line"><Brand/><nav className={menu?'show':''} onClick={()=>set(false)}><a href="#features">Features</a><a href="#how">How it works</a>{!user&&<Link className="mobilelogin" to="/login">Log in</Link>}</nav>
- <div className="actions">{!user&&<Link className="desklogin" to="/login">Log in</Link>}<Link className="btn primary" to={dest}>{cta}<ArrowUpRight aria-hidden size={18}/></Link><Btn className="hamburger" icon={menu?X:Menu} label="Menu" onClick={()=>set(!menu)}/></div></header>
+ <div className="actions">{!user&&<Link className="desklogin" to="/login">Log in</Link>}<Link className="btn primary" title={cta} to={dest}>{cta}<ArrowUpRight aria-hidden size={18}/></Link><Btn className="hamburger" icon={menu?X:Menu} label="Menu" onClick={()=>set(!menu)}/></div></header>
  <section className="hero"><motion.div className="heroCopy" initial={{opacity:0,y:15}} animate={{opacity:1,y:0}} transition={{duration:.45}}>
  <div className="eyebrow"><span/>AI customer support</div>
  <h1>Support with<br/>a <em>human</em> touch.</h1>
  <p>AI answers from your knowledge base. A shared inbox for everything that needs a human.</p>
- <div className="actions"><Link className="btn accent" to={dest} onPointerMove={e=>{const b=e.currentTarget.getBoundingClientRect();e.currentTarget.style.transform='translate('+((e.clientX-b.left-b.width/2)*.07)+'px,'+((e.clientY-b.top-b.height/2)*.12)+'px)'}} onPointerLeave={e=>e.currentTarget.style.transform=''}>{cta}<ArrowUpRight size={21}/></Link><a href="#how">How it works <ArrowDown size={17}/></a></div></motion.div>
+ <div className="actions"><Link className="btn accent" title={cta} to={dest} onPointerMove={e=>{const b=e.currentTarget.getBoundingClientRect();e.currentTarget.style.transform='translate('+((e.clientX-b.left-b.width/2)*.07)+'px,'+((e.clientY-b.top-b.height/2)*.12)+'px)'}} onPointerLeave={e=>e.currentTarget.style.transform=''}>{cta}<ArrowUpRight size={21}/></Link><a href="#how" title="How it works">How it works <ArrowDown size={17}/></a></div></motion.div>
  <Hero/></section>
  <section id="features" className="features">{features.map(([title,description],i)=><article key={title}><small>0{i+1} /</small><h2>{title}</h2><p>{description}</p></article>)}</section>
  <section id="how"><h2>How it works</h2><div>{steps.map(([title,description],i)=><motion.article key={title} initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}}><small>0{i+1}</small><div><h3>{title}</h3><p>{description}</p></div></motion.article>)}</div></section>
  <footer className="line wrap"><Brand/><a href="#features">Features</a><a href="#how">How it works</a><Link to={dest}>{cta}</Link></footer></div>
 }
-

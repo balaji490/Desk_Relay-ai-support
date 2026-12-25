@@ -1,4 +1,4 @@
-import json
+from fastapi.exceptions import RequestValidationError
 from contextlib import asynccontextmanager
 from fastapi import FastAPI,HTTPException,Request,Response,Depends
 from fastapi.staticfiles import StaticFiles
@@ -27,10 +27,14 @@ async def security(request:Request,next_call):
     result=await next_call(request)
     result.headers["X-Content-Type-Options"]="nosniff"
     result.headers["Referrer-Policy"]="no-referrer"
-    result.headers["Content-Security-Policy"]="frame-ancestors "+("*" if request.url.path=="/widget" else "'self'")
+    result.headers["Content-Security-Policy"]="frame-ancestors "+(env("WIDGET_ORIGINS","'self'") if request.url.path=="/widget" else "'self'")
     if request.url.path.startswith("/api/"):
         result.headers["Cache-Control"]="no-store"
     return result
+
+@app.exception_handler(RequestValidationError)
+async def invalid(request,exc):
+    return JSONResponse({"detail":"Check request fields."},422)
 
 @app.exception_handler(IntegrityError)
 async def conflict(request,exc):
@@ -81,7 +85,3 @@ def spa(path:str):
     if path.startswith("api/"):
         raise HTTPException(404)
     return FileResponse("dist/index.html")
-
-
-
-

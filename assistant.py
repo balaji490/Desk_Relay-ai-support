@@ -77,4 +77,3 @@ def answer(db,u,action,d):
     if sensitive.search(q):
         get_ticket(db,u,usage.ticket).approval="Pending"
     return {"ticket":usage.ticket,"body":("The AI service is unavailable." if failed else "This needs a human review.")+" I’ve opened a ticket for you."}
-

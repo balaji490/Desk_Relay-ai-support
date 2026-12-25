@@ -6,6 +6,6 @@ export function useData(path:string,load:(path:string)=>Promise<any>){
  try{const result=await load(path);set(result);fail(undefined);return result}
  catch(e){fail(e as Error)}
  },[path,load])
- useEffect(()=>{void refetch();if(path==='state'){const timer=setInterval(refetch,30000);return ()=>clearInterval(timer)}},[refetch,path])
+ useEffect(()=>{void refetch();if(path.startsWith('state')){const timer=setInterval(refetch,30000);return ()=>clearInterval(timer)}},[refetch,path])
  return {data,error,refetch}
 }

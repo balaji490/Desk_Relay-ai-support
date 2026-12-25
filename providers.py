@@ -67,4 +67,3 @@ class Provider:
             result=r["message"]["content"]
             tokens=r.get("prompt_eval_count",0)+r.get("eval_count",0)
         return (int(result.strip()) if result.strip() in ("1","2","3") else 0),tokens
-

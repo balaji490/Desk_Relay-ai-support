@@ -73,4 +73,3 @@ def manage(db,u,action,d):
     index(db,a,cfg)
     audit(db,u,"Indexed article #"+str(a.id))
     return {"id":a.id}
-

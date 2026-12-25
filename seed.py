@@ -44,4 +44,3 @@ def seed():
             if i in (2,5):
                 db.add(Notification(user=u.id if i==2 else a.id,ticket=t.id,text=title))
         db.commit()
-

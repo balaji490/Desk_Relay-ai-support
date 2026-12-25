@@ -142,4 +142,3 @@ class Usage(Base):
     cost=Column(Float)
     answered=Column(Boolean)
     created=Column(Integer,default=now)
-

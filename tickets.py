@@ -165,10 +165,14 @@ async def updates(ws:WebSocket):
             if last!=cursor:
                 await ws.send_json({"revision":cursor})
                 last=cursor
-            await asyncio.sleep(2)
+            try:
+                event=await asyncio.wait_for(ws.receive(),timeout=2)
+                if event["type"]=="websocket.disconnect":
+                    return
+                # Clients only subscribe. Reject arbitrary inbound messages.
+                await ws.close(code=1008)
+                return
+            except TimeoutError:
+                continue
     except (WebSocketDisconnect,RuntimeError,OSError):
         pass
-
-
-
-

@@ -28,7 +28,7 @@ function SearchPanel({links,close}:{links:Page[],close:()=>void}){
 }
 function Workspace({page,id}:{page:string,id?:number}){
  const {me,user,admin,staff,logout,run,notify}=useApp(),[panel,open]=useState(''),loc=useLocation()
- const {data,error,refetch}=useData('state',api)
+ const {data,error,refetch}=useData('state?viewer='+user.id,api)
  const links=pages.filter(([k])=>['knowledge','profile'].includes(k)||(staff?['inbox','analytics'].includes(k)||admin&&['team','audit','settings','embed'].includes(k):['new','chat','tickets'].includes(k)))
  useEffect(()=>{
  const key=(e:KeyboardEvent)=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();open('search')}if(e.key==='Escape')open('')}
@@ -66,6 +66,13 @@ function Workspace({page,id}:{page:string,id?:number}){
 }
 function DeskProvider({value,children}:{value:Row,children:ReactNode}){const ctx=useApp();return <Context.Provider value={{...ctx,...value}}>{children}</Context.Provider>}
 function Loading(){return <div role="status" className="pad">Loading Relay…</div>}
+function Embedded(){
+ const {run,busy,me}=useApp(),[question,set]=useState(''),[reply,save]=useState<Row>()
+ return <main className="widget stack"><a href="/" target="_blank" rel="noreferrer" className="brand">Relay</a><h2>How can we help?</h2>
+ {me.demo&&<small>Local demo</small>}
+ {reply&&<div className="stack" role="status"><p>{reply.body}</p>{reply.source&&<a target="_blank" rel="noreferrer" href={'/knowledge/'+reply.source.id}>Source · {reply.source.title}</a>}{reply.ticket&&<a target="_blank" rel="noreferrer" href={'/tickets/'+reply.ticket}>View ticket #{reply.ticket}</a>}</div>}
+ <form className="stack" onSubmit={async e=>{e.preventDefault();const r=await run('chat',{body:question});if(r){save(r);set('')}}}><label>Message<input maxLength={3000} value={question} onChange={e=>set(e.target.value)} required/></label><Btn className="primary" type="submit" disabled={busy||!question.trim()}>Send</Btn></form><a target="_blank" rel="noreferrer" href="/new">Ask a human</a></main>
+}
 function App(){
  const loc=useLocation(),go=useNavigate(),[toast,show]=useState(''),[busy,set]=useState(false),timer=useRef(0)
  const {data:me,error,refetch}=useData('me',api)
@@ -81,7 +88,8 @@ function App(){
  const user=me.user,[page,num,extra]=loc.pathname.slice(1).split('/'),id=num?Number(num):undefined
  const render=()=>{
  if(!page)return <Landing/>
- if(page==='widget')return <div className="widget stack"><Brand/><h2>How can we help?</h2><p>Talk to Relay or ask a support agent.</p><a className="btn primary" target="_blank" rel="noreferrer" href="/chat">Open secure chat</a></div>
+ if(page==='widget'&&user?.role==='customer')return <Embedded/>
+ if(page==='widget')return <div className="widget stack"><a href="/" className="brand" target="_blank" rel="noreferrer">Relay</a><h2>How can we help?</h2><p>Talk to Relay or ask a support agent.</p><a className="btn primary" target="_blank" rel="noreferrer" href="/chat">Open secure chat</a></div>
  if(page==='error')return <Problem/>
  if(['signup','login','forgot','reset','verify','invite'].includes(page))return user&&page==='login'?<Navigate to={home(user.role)} replace/>:<Auth key={page} kind={page}/>
  if(extra||num&&(!id||!['knowledge','tickets'].includes(page))||!pages.some(x=>x[0]===page))return <Problem text="404 · Page not found"/>
@@ -91,4 +99,3 @@ function App(){
  return <Context.Provider value={{me,user,admin:user?.role==='admin',staff:user?.role!=='customer',busy,run,logout,notify,toast}}>{render()}{toast&&<div role="status" className="toast">{toast}</div>}{busy&&<div className="pending" role="status">Working…</div>}</Context.Provider>
 }
 createRoot(document.getElementById('root')!).render(<Boundary><MotionConfig reducedMotion="user"><BrowserRouter><App/></BrowserRouter></MotionConfig></Boundary>)
-

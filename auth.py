@@ -70,7 +70,7 @@ def signin(db,response,u):
     ttl=int(env("SESSION_SECONDS","28800"))
     s=Login(id=digest(raw),user=u.id,csrf=secrets.token_urlsafe(),expires=now()+ttl)
     db.add(s)
-    response.set_cookie("relay",raw,httponly=True,secure=not DEMO or ORIGIN.startswith("https:"),samesite="lax",max_age=ttl)
+    response.set_cookie("relay",raw,httponly=True,secure=not DEMO or ORIGIN.startswith("https:"),samesite="none" if not DEMO and env("CROSS_SITE_WIDGET")=="1" else "lax",max_age=ttl)
     audit(db,u,"Signed in")
     return {"user":public(u),"csrf":s.csrf}
 
@@ -176,5 +176,3 @@ def account(db,u,s,action,d,response):
     else:
         raise HTTPException(404)
     return {}
-
-

@@ -41,6 +41,3 @@ export function Header({title,sub,children}:{title:string,sub?:string,children?:
  return <header className="line wrap"><div><h1>{title}</h1>{sub&&<p>{sub}</p>}</div>{children}</header>
 }
 export function Empty({text}:{text:string}){return <div className="empty"><div className="papers" aria-hidden/><h3>{text}</h3></div>}
-
-
-

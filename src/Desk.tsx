@@ -32,7 +32,7 @@ export function List(){
  const {data,staff,user}=useApp(),[filters,show]=useState(false),[status,set]=useState('All'),[priority,pick]=useState('Any'),[query,search]=useState(''),[owner,assign]=useState('Everyone')
  const customer=new URLSearchParams(location.search).get("customer")
  const rows=data.tickets.filter((t:Row)=>(!customer||String(t.customer)===customer)&&(status==='All'||t.status===status)&&(priority==='Any'||t.priority===priority)&&(owner==='Everyone'||(owner==='Mine'?t.agent===user.id:!t.agent))&&('#'+t.id+' '+t.subject+' '+data.people.find((x:Row)=>x.id===t.customer)?.name).toLowerCase().includes(query.toLowerCase()))
- return <div className="stack"><Header title={staff?'Inbox':'My tickets'} sub={rows.length+' conversations'}>{!staff&&<Link className="btn primary" to="/new"><Ticket size={18}/>New ticket</Link>}</Header>
+ return <div className="stack"><Header title={staff?'Inbox':'My tickets'} sub={rows.length+' conversations'}>{!staff&&<Link className="btn primary" to="/new" title="New ticket"><Ticket size={18}/>New ticket</Link>}</Header>
  <div className="actions"><input aria-label="Find tickets" className="flex-1" value={query} onChange={e=>search(e.target.value)} placeholder="Find a ticket…"/><Btn icon={ListFilter} className="outline" aria-expanded={filters} onClick={()=>show(!filters)}>Filters</Btn></div>
  {filters&&<div className="actions">{select('Status',['All',...statuses],status,set)}{select('Priority',['Any',...priorities],priority,pick)}{staff&&select('Assignment',['Everyone','Mine','Unassigned'],owner,assign)}</div>}
  {!rows.length&&<Empty text="No matching tickets"/>}
@@ -63,7 +63,7 @@ export function Conversation({id,state}:{id?:number,state:any}){
  {t&&staff&&<div className="actions">{select('Status',statuses,t.status,status=>update({status}))}{select('Priority',priorities,t.priority,priority=>update({priority}))}
  <label>Assigned to<select value={t.agent||''} onChange={e=>update({agent:Number(e.target.value)||null})}><option value="">Unassigned</option>{data.people.filter((p:Row)=>p.role!=='customer').map((p:Row)=><option key={p.id} value={p.id}>{p.name}</option>)}</select></label></div>}
  {t?.approval&&<div className="notice actions">Agent approval · {t.approval}{staff&&t.approval==='Pending'&&['Approved','Declined'].map(x=><Btn key={x} onClick={()=>update({approval:x})} className="outline">{x==='Approved'?'Approve':'Decline'}</Btn>)}</div>}
- {t&&<div className="thread stack">{messages.map((m:Row)=><article key={m.id} className={'bubble '+(m.internal?'note':m.author===user.id?'mine':'')}><small>{m.name} · {date(m.created)} {m.internal?'· Private note':''}</small><p>{m.body}</p>{m.file&&<a className="actions" href={'/api/files/'+m.file.id}><Paperclip size={16}/>{m.file.name}</a>}{!staff&&m.author!==user.id&&<Rate m={m}/>}</article>)}<div ref={bottom}/></div>}
+ {t&&<div className="thread stack">{messages.map((m:Row)=><article key={m.id} className={'bubble '+(m.internal?'note':m.author===user.id?'mine':'')}><small>{m.name} · {date(m.created)} {m.internal?'· Private note':''}</small><p>{m.body}</p>{m.file&&<a className="actions" title="Download attachment" href={'/api/files/'+m.file.id}><Paperclip size={16}/>{m.file.name}</a>}{!staff&&m.author!==user.id&&<Rate m={m}/>}</article>)}<div ref={bottom}/></div>}
  <form className="stack panel" onSubmit={e=>{e.preventDefault();submit()}}>
  {!t&&<label>Subject<input required value={subject} onChange={e=>title(e.target.value)} maxLength={120}/></label>}
  {staff&&<div className="actions"><Btn aria-pressed={!note} onClick={()=>toggle(false)}>Reply</Btn><Btn aria-pressed={note} onClick={()=>toggle(true)}>Internal note</Btn><Btn icon={Pencil} disabled={busy||!!body} onClick={suggest}>Suggest reply</Btn></div>}
@@ -71,5 +71,3 @@ export function Conversation({id,state}:{id?:number,state:any}){
  {draft&&<small>Edit the suggested reply before sending.</small>}
  <div className="line wrap"><Attach file={file} set={attach}/><Btn type="submit" className="primary" icon={Send} disabled={busy||!body.trim()||body.trim()===draft.trim()}>{note?'Save note':t?'Send reply':'Submit ticket'}</Btn></div></form></div>
 }
-
-
