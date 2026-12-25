@@ -10,6 +10,9 @@ from db import connection,ORIGIN,DEMO,env
 @asynccontextmanager
 async def lifespan(app):
     initialize()
+    if DEMO:
+        from seed import seed
+        seed()
     yield
 
 app=FastAPI(lifespan=lifespan,docs_url=None, redoc_url=None,openapi_url=None)
@@ -64,6 +67,9 @@ def dispatch(db,u,s,action,d,response):
     if action in ("chat","suggest","models"):
         from assistant import answer
         return answer(db,u,action,d)
+    if action in ("article","index","delete","settings"):
+        from knowledge import manage
+        return manage(db,u,action,d)
     return account(db,u,s,action,d,response)
 
 from tickets import router,change
@@ -75,5 +81,7 @@ def spa(path:str):
     if path.startswith("api/"):
         raise HTTPException(404)
     return FileResponse("dist/index.html")
+
+
 
 

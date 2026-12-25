@@ -66,3 +66,15 @@ def test_ai():
         assert c.post("/api/chat",json={"body":q}).json()["ticket"]
     assert c.post("/api/models",json={"provider":"Mock"}).status_code==403
     assert signed("admin").post("/api/models",json={"provider":"Mock"}).json()["models"]==["Extractive demo"]
+def test_knowledge():
+    import base64
+    a=signed("agent")
+    c=signed("customer")
+    data=dict(filename="Lanyards.md",data=base64.b64encode(b"Lanyards are sold in packs of ten.").decode())
+    assert c.post("/api/article",json=data).status_code==403
+    i=a.post("/api/article",json=data).json()["id"]
+    assert "source" in c.post("/api/chat",json=dict(body="Lanyards")).json()
+    assert a.post("/api/index",json={}).is_success
+    assert a.post("/api/delete",json={"id":i}).is_success
+    assert "ticket" in c.post("/api/chat",json=dict(body="Lanyards")).json()
+
