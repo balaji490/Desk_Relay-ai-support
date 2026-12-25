@@ -1,0 +1,45 @@
+{
+  "name": "relay",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vitest run tests",
+    "e2e": "node e2e.cjs"
+  },
+  "dependencies": {
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "react-router-dom": "7.14.0",
+    "lucide-react": "0.475.0",
+    "framer-motion": "12.42.2",
+    "recharts": "3.8.1",
+    "react-is": "19.2.4",
+    "@tanstack/react-query": "^5.80.0",
+    "@react-three/fiber": "^9.2.0",
+    "@react-three/drei": "^10.3.0",
+    "three": "^0.180.0",
+    "gsap": "^3.13.0",
+    "@fontsource-variable/fraunces": "^5.2.0",
+    "@fontsource-variable/instrument-sans": "^5.2.0"
+  },
+  "devDependencies": {
+    "vite": "6.4.3",
+    "@vitejs/plugin-react": "4.7.0",
+    "tailwindcss": "3.4.19",
+    "autoprefixer": "10.5.2",
+    "postcss": "8.5.24",
+    "typescript": "5.9.3",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
+    "eslint": "9.39.4",
+    "typescript-eslint": "8.62.0",
+    "@types/three": "^0.180.0",
+    "vitest": "^3.2.6",
+    "playwright": "^1.54.0"
+  }
+}
+

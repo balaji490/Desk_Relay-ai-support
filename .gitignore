@@ -1,0 +1,13 @@
+node_modules/
+.wheels/
+.venv/
+dist/
+*.db*
+.env
+*.local*
+__pycache__/
+.pytest_cache/
+screens/
+*.log
+*.zip
+
