@@ -1,5 +1,10 @@
 @echo off
+setlocal
 cd /d "%~dp0"
-set OPEN_RELAY=1
-pwsh -NoProfile -File "%~dp0Start-Relay.ps1"
+if not exist ".venv\Scripts\python.exe" (
+  echo Relay needs its Python environment. See Fresh checkout in README.md.
+  pause
+  exit /b 1
+)
+".venv\Scripts\python.exe" launch.py --open
 if errorlevel 1 pause
