@@ -75,7 +75,7 @@ small{font-size:13px}
 #how article{display:flex;gap:22px;padding:24px 0;border-bottom:1px solid var(--line)}
 #how article:first-child{padding-top:6px}
 #how h3{font-size:23px;margin-bottom:8px}
-footer{padding:34px 0;border-top:1px solid #bdb5a8}
+.landing footer{padding:34px 0;border-top:1px solid #bdb5a8}
 footer .brand{font-size:32px;margin-right:auto}
 .hamburger,.mobilelogin{display:none}
 label{display:block;font-size:14px;font-weight:600}
@@ -221,4 +221,41 @@ main.welcome{justify-content:center;min-height:78vh}
 @media(min-width:761px) and (max-width:980px){
  .landing nav{left:42%;gap:15px}
  .landing header .actions{gap:12px}
+}
+
+.chat.stack{gap:12px;min-height:460px}
+.shell .content:has(.chat){padding-bottom:12px}
+.chat .thread>.bubble{flex-shrink:0}
+.chat input[hidden]{display:none}
+.chat .thread{min-height:0;overscroll-behavior:contain;gap:14px}
+.chat .welcome{justify-content:center;max-width:650px}
+.chat .examples{justify-content:center}
+.chat .file-line{justify-content:space-between;gap:3px;padding-inline:4px;min-height:36px}
+.file-line small{font-size:13px;flex:1}
+.chat .file-line .btn{font-size:13px;min-height:34px;padding:5px 8px}
+.chat .bubble{line-height:1.55}
+.chat .bubble footer{margin-top:8px;gap:6px;border-top:1px solid #d6cebf;padding-top:4px}
+.chat .bubble footer small{font-size:12px}
+.chat .bubble .btn{min-height:34px;font-size:14px;padding:7px 9px}
+.chat .bubble .btn:has(svg:only-child){min-width:34px;min-height:34px}
+.chat .bubble>.btn{display:flex;margin-top:12px;width:fit-content}
+.chat .bubble.mine small{padding-bottom:5px;color:#345640}
+.doc-source{font-size:14px;color:var(--green)}
+.doc-source summary{cursor:pointer;padding:6px 0}
+.doc-source details p{border-left:2px solid #877e67;padding-left:10px}
+.chat-form{margin-top:auto}
+.chat .composer{gap:4px}
+.chat-form:focus-within .composer{border-color:var(--green)}
+.chat-form input:focus{outline:none}
+.metrics h2{font-size:clamp(21px,2.5vw,30px)}
+@media(max-width:600px){
+ .chat.stack{gap:6px;height:calc(100dvh - 110px)}
+ .chat .file-line small{font-size:12px}
+ .chat .file-line .btn{font-size:12px}
+ .chat header{gap:6px}
+ .chat header h1{font-size:28px}
+ .chat .thread{padding-inline:0}
+ .chat .bubble{padding:12px 14px}
+ .chat .composer input{padding-inline:5px}
+ .chat .composer .btn{padding:9px}
 }

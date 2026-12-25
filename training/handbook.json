@@ -1,0 +1,254 @@
+{
+  "company": "Cedar Lane Labs",
+  "edition": "2027",
+  "sections": [
+    {
+      "id": "leave",
+      "title": "Annual leave",
+      "body": "Full-time staff receive 18 paid days each January. Request leave in the team calendar at least 5 working days before it starts. Wait for manager approval before booking travel. Up to 5 unused days carry over until 31 March of the next year.",
+      "terms": [
+        "annual leave",
+        "paid leave",
+        "leave balance",
+        "carry over",
+        "carry forward",
+        "vacation",
+        "leave policy",
+        "leaves",
+        "time off"
+      ],
+      "train": [
+        "How many paid leave days do I get?",
+        "What is the annual leave policy?",
+        "How far in advance should I request time off?",
+        "Can I carry over leave days?"
+      ],
+      "check": "How much paid leave is allowed?"
+    },
+    {
+      "id": "sick",
+      "title": "Sick leave",
+      "body": "Full-time staff can take 8 paid sick days per calendar year. Tell your manager before your shift when possible. For 3 or more consecutive working days, send supporting documentation privately to People Operations. Keep medical details out of team chat.",
+      "terms": [
+        "sick leave",
+        "sick day",
+        "medical leave",
+        "unwell",
+        "illness",
+        "sickness"
+      ],
+      "train": [
+        "What is the sick leave policy?",
+        "I am unwell. Who do I tell?",
+        "When is documentation required for sick leave?"
+      ],
+      "check": "How many sick days can staff take?"
+    },
+    {
+      "id": "hours",
+      "title": "Working hours",
+      "body": "The workweek runs Monday through Friday. Core collaboration hours are 11 am to 4 pm IST. Agree the rest of your 40-hour week with your manager. Use the calendar to block time away from meetings.",
+      "terms": [
+        "working hours",
+        "office hours",
+        "core hours",
+        "work hours",
+        "office timings",
+        "workweek",
+        "shift timing",
+        "work week"
+      ],
+      "train": [
+        "What are our working hours?",
+        "When are core hours?",
+        "How long is our workweek?"
+      ],
+      "check": "What are the office timings?"
+    },
+    {
+      "id": "remote",
+      "title": "Remote work",
+      "body": "Employees may work remotely up to 2 days per week within their normal work location. Mark remote days in the calendar by 5 pm IST on the preceding Friday. Ask your manager before working from another location.",
+      "terms": [
+        "remote",
+        "work from home",
+        "wfh",
+        "hybrid"
+      ],
+      "train": [
+        "How often can I work from home?",
+        "What is the remote work policy?",
+        "When should I mark my WFH days?"
+      ],
+      "check": "Can I work remotely every day?"
+    },
+    {
+      "id": "expenses",
+      "title": "Expense claims",
+      "body": "Submit the itemized receipt and business purpose to Finance within 10 calendar days of purchase. Travel requires written approval before booking. For the January project close, file all outstanding claims by 29 January 2027 at 5 pm IST or the normal 10-day deadline, whichever comes first.",
+      "terms": [
+        "expenses",
+        "expense",
+        "receipt policy",
+        "reimbursement",
+        "travel policy",
+        "travel approval",
+        "claim deadline",
+        "claims due"
+      ],
+      "train": [
+        "When are expense claims due?",
+        "How do I claim a reimbursement?",
+        "What is the travel approval policy?"
+      ],
+      "check": "What is the expense deadline?"
+    },
+    {
+      "id": "data",
+      "title": "Customer data",
+      "body": "Use the smallest amount of customer information needed for the task. Keep it in approved workspaces. Never put customer documents into training datasets. Report accidental sharing to the security team within 1 hour of discovery.",
+      "terms": [
+        "data privacy",
+        "customer data",
+        "customer information",
+        "accidental sharing",
+        "security incident",
+        "privacy policy",
+        "training dataset",
+        "data protection"
+      ],
+      "train": [
+        "Can I train a model on customer documents?",
+        "How do we handle customer data?",
+        "What is our privacy policy?"
+      ],
+      "check": "Can customer information go into a training dataset?"
+    },
+    {
+      "id": "dates",
+      "title": "Project Orchard",
+      "body": "The project kickoff is 6 January 2027 at 10 am IST. Submit the design by 15 January at 5 pm. The team reviews the prototype on 22 January at 2 pm. Final delivery is 28 January at 5 pm. All dates are in January 2027 and all times are IST. Record schedule changes with the project lead before inviting anyone.",
+      "terms": [
+        "project orchard",
+        "orchard",
+        "project date",
+        "project deadline",
+        "project schedule",
+        "design deadline",
+        "design due",
+        "prototype",
+        "final delivery",
+        "kickoff",
+        "project submission"
+      ],
+      "train": [
+        "When is the Orchard kickoff?",
+        "What are the project dates?",
+        "When is final delivery?",
+        "When is the prototype review?"
+      ],
+      "check": "What is the Project Orchard deadline?"
+    },
+    {
+      "id": "holidays",
+      "title": "Office holidays",
+      "body": "The fictional office closes on 1 January, 26 January, 13 August, 4 November and 24 December 2027. These are company closure dates only. If a scheduled internal deadline falls on a closure day, submit by 5 pm IST on the preceding working day.",
+      "terms": [
+        "holiday",
+        "office closed",
+        "closure",
+        "days off",
+        "office break"
+      ],
+      "train": [
+        "What are the company holidays?",
+        "When is the office closed?",
+        "What if my deadline falls on a holiday?"
+      ],
+      "check": "List the office holidays for 2027."
+    },
+    {
+      "id": "agreement",
+      "title": "Employee agreement",
+      "body": "Employees agree to protect confidential information, use company equipment for work and return it on their final working day. Acknowledgement confirms that you read the handbook. Send questions or proposed exceptions to People Operations. Reading this example or chatting with Relay does not sign an agreement.",
+      "terms": [
+        "employee agreement",
+        "company agreement",
+        "policy agreement",
+        "confidential",
+        "company equipment",
+        "return equipment",
+        "acknowledgement",
+        "employee contract"
+      ],
+      "train": [
+        "What does the employee agreement say?",
+        "When do I return company equipment?",
+        "What does policy acknowledgement mean?"
+      ],
+      "check": "Explain the confidentiality agreement."
+    }
+  ],
+  "events": [
+    {
+      "title": "New Year closure",
+      "when": "2027-01-01T09:00",
+      "kind": "Holiday",
+      "section": "holidays"
+    },
+    {
+      "title": "Orchard kickoff",
+      "when": "2027-01-06T10:00",
+      "kind": "Project",
+      "section": "dates"
+    },
+    {
+      "title": "Orchard design due",
+      "when": "2027-01-15T17:00",
+      "kind": "Deadline",
+      "section": "dates"
+    },
+    {
+      "title": "Orchard prototype review",
+      "when": "2027-01-22T14:00",
+      "kind": "Project",
+      "section": "dates"
+    },
+    {
+      "title": "January office closure",
+      "when": "2027-01-26T09:00",
+      "kind": "Holiday",
+      "section": "holidays"
+    },
+    {
+      "title": "Orchard final delivery",
+      "when": "2027-01-28T17:00",
+      "kind": "Deadline",
+      "section": "dates"
+    },
+    {
+      "title": "January expense cutoff",
+      "when": "2027-01-29T17:00",
+      "kind": "Deadline",
+      "section": "expenses"
+    },
+    {
+      "title": "August office closure",
+      "when": "2027-08-13T09:00",
+      "kind": "Holiday",
+      "section": "holidays"
+    },
+    {
+      "title": "November office closure",
+      "when": "2027-11-04T09:00",
+      "kind": "Holiday",
+      "section": "holidays"
+    },
+    {
+      "title": "December office closure",
+      "when": "2027-12-24T09:00",
+      "kind": "Holiday",
+      "section": "holidays"
+    }
+  ]
+}

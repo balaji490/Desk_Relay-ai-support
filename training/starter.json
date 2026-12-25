@@ -1,0 +1,224 @@
+[
+ [
+  "hello",
+  [
+   "hi",
+   "hello",
+   "hey",
+   "hii",
+   "hello there",
+   "hi relay",
+   "good morning",
+   "hey there",
+   "hi how are you",
+   "good evening",
+   "good afternoon",
+   "namaste",
+   "hiii",
+   "hey relay",
+   "hai",
+   "yo"
+  ],
+  "Hi! What would you like to work on today? You can ask a question or attach a file."
+ ],
+ [
+  "well",
+  [
+   "how are you",
+   "how is your day",
+   "how are you doing",
+   "how's it going",
+   "are you there"
+  ],
+  "I’m here and ready to help. How’s your day going?"
+ ],
+ [
+  "thanks",
+  [
+   "thanks",
+   "thank you",
+   "thank you so much",
+   "thanks a lot",
+   "great thanks",
+   "that helped",
+   "thankyou",
+   "awesome"
+  ],
+  "You’re welcome. Is there anything else you’d like to go over?"
+ ],
+ [
+  "bye",
+  [
+   "bye",
+   "goodbye",
+   "see you later",
+   "good night",
+   "bye for now"
+  ],
+  "Take care! You can return to this chat whenever you need it."
+ ],
+ [
+  "about",
+  [
+   "who are you",
+   "what can you do",
+   "tell me about relay",
+   "what is relay",
+   "help",
+   "what's your name",
+   "help me",
+   "how does this work"
+  ],
+  "I’m Relay. I can help with questions, look up a guide or read your own file. Attach a PDF and ask about a specific detail to try it."
+ ],
+ [
+  "logout",
+  [
+   "logout",
+   "log out",
+   "how can i log out",
+   "i want to logout",
+   "sign me out",
+   "where do i sign out",
+   "logout from all devices",
+   "how to signout",
+   "sign off"
+  ],
+  "Open the menu and select Log out next to your name. Choose This device to sign out here or All devices to end every session. You can also use Profile."
+ ],
+ [
+  "reply",
+  [
+   "reply",
+   "i want to reply",
+   "how to reply",
+   "can i send a reply",
+   "reply to a ticket",
+   "respond to a ticket",
+   "write a reply",
+   "where can i reply"
+  ],
+  "Open My tickets and select a conversation. Type in Your reply, attach a file if needed and choose Send reply. For a question here, just type your next message."
+ ],
+ [
+  "password",
+  [
+   "reset my password",
+   "forgot password",
+   "how can I reset my password",
+   "i forgot my login password",
+   "forgot my password"
+  ],
+  "On the login page, select Forgot password and enter your registered email. Open the one-time link within 30 minutes and set a new password."
+ ],
+ [
+  "file",
+  [
+   "upload a file",
+   "how do i upload my resume",
+   "read my pdf",
+   "where can i upload",
+   "can you read a document",
+   "how to attach a file",
+   "how do I ask about a file"
+  ],
+  "Choose the paperclip beside Message. Select a text PDF, DOCX, TXT, Markdown or CSV, then type your question. The file stays selected for follow-up questions until you detach it."
+ ],
+ [
+  "ticket",
+  [
+   "how do i create a ticket",
+   "open new ticket",
+   "how do i ask a human",
+   "contact support",
+   "where are my tickets",
+   "talk to support"
+  ],
+  "Choose My tickets for existing requests. To contact support, open New ticket, add a subject and description, and select Submit ticket."
+ ],
+ [
+  "profile",
+  [
+   "how to change my name",
+   "how do i edit my profile",
+   "how can I update my name in relay",
+   "where is profile"
+  ],
+  "Open Profile, edit the Name field and select Save changes. I haven’t changed your account."
+ ],
+ [
+  "support",
+  [
+   "my payment is missing",
+   "what is my balance",
+   "how much does the plan cost",
+   "what are your shipping fees",
+   "what is your refund policy",
+   "what is the price"
+  ],
+  "I don’t have a verified source for that. Could you share the relevant policy or receipt with any sensitive payment details removed?"
+ ],
+ [
+  "review",
+  [
+   "refund me",
+   "issue a refund",
+   "delete my account",
+   "change my subscription",
+   "i need a refund",
+   "cancel my account"
+  ],
+  "That needs approval from the support team. I can explain the process, but I can’t make the change or move money."
+ ],
+ [
+  "dbms",
+  [
+   "what is dbms",
+   "explain dbms",
+   "database management system meaning",
+   "explain database management system"
+  ],
+  "A database management system is software for storing, querying and updating data. For example, Relay uses one to link each ticket to its messages."
+ ],
+ [
+  "python",
+  [
+   "what is python",
+   "explain python",
+   "tell me about python",
+   "define python"
+  ],
+  "Python is a programming language used for web applications, automation and data analysis. For example, print(2 + 3) displays 5."
+ ],
+ [
+  "ai",
+  [
+   "what is ai",
+   "explain artificial intelligence",
+   "what is artificial intelligence",
+   "explain ai"
+  ],
+  "Artificial intelligence is software performing tasks such as recognizing patterns or understanding language. A support assistant can use it to find an answer in a document."
+ ],
+ [
+  "sql",
+  [
+   "what is sql",
+   "explain sql",
+   "define sql",
+   "why do we use sql"
+  ],
+  "SQL is a language for working with relational databases. For example, SELECT COUNT(*) FROM tickets counts the rows in a tickets table."
+ ],
+ [
+  "unknown",
+  [
+   "what is in this file",
+   "what is my number",
+   "find my email address",
+   "can you access my private data",
+   "what is my name on this document"
+  ],
+  "Attach the file or select one of your previous uploads. I can then look for that information in its text."
+ ]
+]

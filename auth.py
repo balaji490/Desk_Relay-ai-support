@@ -4,7 +4,8 @@ from urllib.parse import urlparse
 from fastapi import HTTPException,Request,Response
 from redis import Redis
 from passwords import password
-from db import User,Session,Login,Token,Settings,Audit,env,DEMO,ORIGIN,now,engine,Base
+from visibility import excluded
+from db import FIXTURES,User,Session,Login,Token,Settings,Audit,env,DEMO,ORIGIN,now,engine,Base
 
 def require(ok,msg="Access denied",code=403):
     if not ok:
@@ -51,18 +52,21 @@ def initialize():
     with Session() as db:
         if not db.get(Settings,1):
             db.add(Settings(id=1))
-        if DEMO and not db.query(User).first():
+        if FIXTURES and not db.query(User).first():
             for role,name in [('customer','Alex Chen'),('agent','Maya Rao'),('admin','Sam Ellis')]:
                 db.add(User(email=role+'@relay.test',password=password('Relay-local-42'),name=name,role=role,verified=True))
-        if not DEMO and env("ADMIN_EMAIL") and not db.query(User).first():
+        if not FIXTURES and env("ADMIN_EMAIL") and not db.query(User).filter_by(email=env("ADMIN_EMAIL").lower()).first():
+            require(not excluded(env("ADMIN_EMAIL").lower()),"Use a real administrator address.")
             require(len(env("ADMIN_PASSWORD",""))>=14,"Set a strong bootstrap password")
-            db.add(User(email=env("ADMIN_EMAIL").lower(),name="Admin",role="admin",password=password(env("ADMIN_PASSWORD")),verified=True))
+            db.add(User(email=env("ADMIN_EMAIL").lower(),name=env("ADMIN_NAME") or env("ADMIN_EMAIL").split("@")[0],role="admin",password=password(env("ADMIN_PASSWORD")),verified=True))
         db.commit()
 
 def session(db,request):
     s=db.get(Login,digest(request.cookies.get("relay","")))
     if s and s.expires>now():
-        return s,db.get(User,s.user)
+        u=db.get(User,s.user)
+        if u and not excluded(u.email):
+            return s,u
     return None,None
 
 def signin(db,response,u):
@@ -96,7 +100,7 @@ def send_link(db,email,kind,role=None):
     return {}
 
 def authenticate(db,action,d,response):
-    if DEMO and action=="login" and d.get("demoRole") in ("customer","agent","admin"):
+    if FIXTURES and action=="login" and d.get("demoRole") in ("customer","agent","admin"):
         return signin(db,response,db.query(User).filter_by(email=d["demoRole"]+"@relay.test").one())
     if action in ('reset','verify','invite'):
         t=db.get(Token,digest(field(d,"token")))
@@ -117,6 +121,7 @@ def authenticate(db,action,d,response):
     else:
         email=field(d,"email",254).lower()
         require(re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+",email),"Enter a valid email.",422)
+    require(not excluded(email),"Sample accounts are disabled. Use your own account.",403)
     u=db.query(User).filter_by(email=email).first()
     if action=="forgot":
         return send_link(db,email,"reset") if u and u.verified else {}
@@ -169,7 +174,7 @@ def account(db,u,s,action,d,response):
     elif action=="role":
         require(u.role=="admin" and d.get("role") in ("admin","agent","customer"))
         target=db.get(User,d.get("id"))
-        require(target and target.id!=u.id,"You cannot change your own role.")
+        require(target and not excluded(target.email) and target.id!=u.id,"You cannot change your own role.")
         target.role=d["role"]
         db.query(Login).filter_by(user=target.id).delete()
         audit(db,u,"Changed "+target.email+" to "+target.role)

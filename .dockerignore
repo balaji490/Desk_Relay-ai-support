@@ -9,3 +9,6 @@ dist
 *.db*
 screens
 *.zip
+
+.model-env/
+training/weights/

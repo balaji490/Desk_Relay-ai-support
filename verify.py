@@ -25,9 +25,9 @@ else:
     sys.exit("Install Vitest first")
 run(*node,"node_modules/vite/bin/vite.js","build")
 with tempfile.TemporaryDirectory() as folder:
-    for test,port in [("e2e.cjs",8193),("screenshots.cjs",8195)]:
+    for test,port in [("live-chat.cjs",8196),("e2e.cjs",8193),("screenshots.cjs",8195)]:
         origin = "http://127.0.0.1:"+str(port)
-        os.environ.update(ORIGIN=origin,BASE_URL=origin,DEMO="1",DATABASE_URL="sqlite:///"+folder+"/"+str(port)+".db",REDIS_URL="",GOOGLE_CLIENT_ID="")
+        os.environ.update(ORIGIN=origin,BASE_URL=origin,DEMO="1",RELAY_FIXTURES="0" if test=="live-chat.cjs" else "1",RELAY_NO_WEIGHTS="1",ADMIN_EMAIL="",DATABASE_URL="sqlite:///"+folder+"/"+str(port)+".db",REDIS_URL="",GOOGLE_CLIENT_ID="")
         run(*py,"alembic","upgrade","head")
         # Exit through Uvicorn so Windows venv launchers also release SQLite handles.
         service = """

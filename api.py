@@ -5,12 +5,12 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse,JSONResponse
 from sqlalchemy.exc import IntegrityError
 from auth import initialize,session,authenticate,account,public,require,limit
-from db import connection,ORIGIN,DEMO,env
+from db import FIXTURES,connection,ORIGIN,DEMO,env
 
 @asynccontextmanager
 async def lifespan(app):
     initialize()
-    if DEMO:
+    if FIXTURES:
         from seed import seed
         seed()
     yield
@@ -47,7 +47,7 @@ def health():
 @app.get("/api/me")
 def me(request:Request,db=Depends(connection)):
     s,u=session(db,request)
-    return dict(user=public(u) if u else None,csrf=s.csrf if s else None,demo=DEMO,google=env("GOOGLE_CLIENT_ID"))
+    return dict(user=public(u) if u else None,csrf=s.csrf if s else None,demo=FIXTURES,local=DEMO,version=2,google=env("GOOGLE_CLIENT_ID"))
 
 @app.post("/api/{action}")
 def command(action:str,d:dict,request:Request,response:Response,db=Depends(connection)):

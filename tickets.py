@@ -1,6 +1,8 @@
 import base64,re,asyncio
 from fastapi import APIRouter,Request,WebSocket,WebSocketDisconnect,Response,Depends,HTTPException
 from sqlalchemy import func
+from visibility import users, documents
+from db import Usage
 from db import Ticket,User,Message,Rating,Notification,Attachment,Audit,Session,now,connection,ORIGIN,Article,Settings
 from auth import session,public,audit,require,field
 
@@ -9,19 +11,21 @@ router=APIRouter()
 def get_ticket(db,u,i):
     t=db.get(Ticket,i) if type(i)==int else None
     require(t and (u.role!="customer" or t.customer==u.id),"Ticket unavailable.",404)
+    require(users(db).filter_by(id=t.customer).first(),"Ticket unavailable.",404)
     return t
 
-def unpack(d):
+def unpack(d,chat=False):
     name=field(d,"filename",90)
-    require(re.fullmatch(r"[\w .()-]+\.(?:pdf|txt|md|jpg|jpeg|png)",name,re.I),"Choose a PDF, text, Markdown, JPG or PNG file.",422)
+    allowed="pdf|txt|md|csv|docx|png|jpg|jpeg" if chat else "pdf|txt|md|jpg|jpeg|png"
+    require(re.fullmatch(r"[\w .()\[\],+&@-]+\.(?:"+allowed+")",name,re.I),"Choose a supported file with a simple filename.",422)
     try:
         data=base64.b64decode(d["data"],validate=True)
         require(0<len(data)<=3145728)
         ext=name.rsplit(".",1)[1].lower()
-        if ext in ("txt","md"):
+        if ext in ("txt","md","csv"):
             require("\x00" not in data.decode())
         else:
-            require(data.startswith(dict(pdf=b"%PDF-",png=b"\x89PNG\r\n\x1a\n",jpg=b"\xff\xd8\xff",jpeg=b"\xff\xd8\xff")[ext]))
+            require(data.startswith(dict(docx=b"PK\x03\x04",pdf=b"%PDF-",png=b"\x89PNG\r\n\x1a\n",jpg=b"\xff\xd8\xff",jpeg=b"\xff\xd8\xff")[ext]))
     except Exception:
         raise HTTPException(422,"Invalid file or size above 3 MB.")
     return name,data
@@ -32,13 +36,16 @@ def attachment(i:int,request:Request,db=Depends(connection)):
     f=db.get(Attachment,i)
     require(u and f)
     m=db.get(Message,f.message)
-    get_ticket(db,u,m.ticket)
+    if m.ticket is None:
+        require(m.author==u.id,"File unavailable.",404)
+    else:
+        get_ticket(db,u,m.ticket)
     require(not m.internal or u.role!="customer")
     from urllib.parse import quote
     return Response(f.data,media_type="application/octet-stream",headers={"Content-Disposition":"attachment; filename*=UTF-8''"+quote(f.name)})
 
 def alert(db,u,t,label,internal=False):
-    targets=[x.id for x in db.query(User).filter(User.role!="customer")]
+    targets=[x.id for x in users(db).filter(User.role!="customer")]
     if not internal:
         targets.append(t.customer)
     for uid in set(targets)-{u.id}:
@@ -107,7 +114,7 @@ def change(db,u,action,d):
                 audit(db,u,f"#{t.id} {key} → {d[key]}")
         if "agent" in d:
             a=d["agent"]
-            require(a is None or (type(a)==int and db.query(User).filter(User.id==a,User.role!="customer").first()))
+            require(a is None or (type(a)==int and users(db).filter(User.id==a,User.role!="customer").first()))
             t.agent=a
             audit(db,u,f"#{t.id} assigned to {a or 'nobody'}")
         t.updated=now()
@@ -116,7 +123,7 @@ def change(db,u,action,d):
 
 def state(db,u):
     staff=u.role!="customer"
-    tickets=db.query(Ticket)
+    tickets=db.query(Ticket).filter(Ticket.customer.in_(users(db).with_entities(User.id)))
     if not staff:
         tickets=tickets.filter_by(customer=u.id)
     rows=tickets.order_by(Ticket.updated.desc(),Ticket.id.desc()).all()
@@ -126,21 +133,26 @@ def state(db,u):
     messages=query.order_by(Message.id).all()
     ratings={r.message:r.score for r in db.query(Rating).filter_by(user=u.id)}
     files={m:dict(id=i,name=n) for i,m,n in db.query(Attachment.id,Attachment.message,Attachment.name).filter(Attachment.message.in_([x.id for x in messages]))}
-    people=db.query(User).filter_by(verified=True).all() if staff else [u]
+    people=users(db).all() if staff else [u]
+    visible={p.id:p.name for p in people}
+    if not staff:
+        visible.update(dict(users(db).filter(User.id.in_([m.author for m in messages])).with_entities(User.id, User.name).all()))
     data=dict(tickets=rows,people=[public(x) for x in people],
-        messages=[dict(id=m.id,ticket=m.ticket,author=m.author,name=db.get(User,m.author).name if m.author else "Relay",body=m.body,internal=m.internal,created=m.created,file=files.get(m.id),score=ratings.get(m.id)) for m in messages],
-        notifications=db.query(Notification).filter_by(user=u.id).order_by(Notification.id.desc()).limit(40).all(),
-        articles=db.query(Article).order_by(Article.updated.desc()).all(),
+        messages=[dict(id=m.id,ticket=m.ticket,author=m.author,name=visible.get(m.author,"Support") if m.author else "Relay",body=m.body,internal=m.internal,created=m.created,file=files.get(m.id),score=ratings.get(m.id)) for m in messages],
+        notifications=db.query(Notification).filter_by(user=u.id).filter(Notification.ticket.in_([t.id for t in rows])).order_by(Notification.id.desc()).limit(40).all(),
+        articles=documents(db).order_by(Article.updated.desc()).all(),
         mock=db.get(Settings,1).provider=="Mock")
     if not staff:
-        history=db.query(Message).filter(Message.ticket==None,(Message.author==u.id)|(Message.author==None)).order_by(Message.id).all()
-        data["history"]=[dict(id=m.id,body=m.body,source=m.sources[0] if m.sources else None,mine=bool(m.author),score=ratings.get(m.id)) for m in history if m.author==u.id or (m.sources and m.sources[0].get("owner")==u.id)][-60:]
+        from conversation import chat_state
+        data.update(chat_state(db,u,db.get(Settings,1)))
     if u.role=="admin":
-        data.update(audit=db.query(Audit).order_by(Audit.id.desc()).limit(200).all(),settings=db.get(Settings,1))
-    if staff:
-        from db import Usage
-        results=db.query(Usage).filter(Usage.user.in_([p.id for p in people if p.role=="customer"])).all()
-        data["stats"]=dict(total=len(results),answered=sum(x.answered for x in results),cost=sum(x[0] for x in db.query(Usage.cost)),ratings=[x[0] for x in db.query(Rating.score)])
+        data.update(audit=db.query(Audit).filter(Audit.actor.in_(visible)).order_by(Audit.id.desc()).limit(200).all(),settings=db.get(Settings,1))
+    customer_ids=[p.id for p in people if p.role=="customer"]
+    results=db.query(Usage).filter(Usage.user.in_(customer_ids)).all()
+    ratings=db.query(Rating.score).filter(Rating.user.in_(customer_ids))
+    data["stats"]=dict(total=len(results),answered=sum(bool(x.answered) for x in results),
+        tickets=len(rows),tokens=sum(x.tokens or 0 for x in results),
+        ratings=[x[0] for x in ratings],updated=now())
     return data
 
 @router.get("/api/state")
@@ -162,6 +174,11 @@ async def updates(ws:WebSocket):
                 if not u:
                     return await ws.close(code=4401)
                 cursor=db.query(func.max(Notification.id)).filter_by(user=u.id).scalar() or 0
+                if u.role!="customer":
+                    cursor=(cursor,db.query(func.max(Usage.id)).scalar(),
+                            tuple(db.query(func.count(Rating.id),func.sum(Rating.score)).one()))
+                else:
+                    cursor=(cursor,db.query(func.max(Usage.id)).filter_by(user=u.id).scalar())
             if last!=cursor:
                 await ws.send_json({"revision":cursor})
                 last=cursor

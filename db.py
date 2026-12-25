@@ -6,6 +6,7 @@ from sqlalchemy.orm import DeclarativeBase,sessionmaker
 load_dotenv()
 env=os.getenv
 DEMO=env('DEMO')=='1'
+FIXTURES=DEMO and env('RELAY_FIXTURES')=='1'
 ORIGIN=env('ORIGIN','http://127.0.0.1:8000').rstrip('/')
 URL=env("DATABASE_URL","sqlite:///relay.db")
 engine=create_engine(URL,pool_pre_ping=True)

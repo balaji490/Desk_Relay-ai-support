@@ -29,7 +29,7 @@ function SearchPanel({links,close}:{links:Page[],close:()=>void}){
 function Workspace({page,id}:{page:string,id?:number}){
  const {me,user,admin,staff,logout,run,notify}=useApp(),[panel,open]=useState(''),loc=useLocation()
  const {data,error,refetch}=useData('state?viewer='+user.id,api)
- const links=pages.filter(([k])=>['knowledge','profile'].includes(k)||(staff?['inbox','analytics'].includes(k)||admin&&['team','audit','settings','embed'].includes(k):['new','chat','tickets'].includes(k)))
+ const links=pages.filter(([k])=>['knowledge','profile','analytics'].includes(k)||(staff?['inbox','analytics'].includes(k)||admin&&['team','audit','settings','embed'].includes(k):['new','chat','tickets'].includes(k)))
  useEffect(()=>{
  const key=(e:KeyboardEvent)=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();open('search')}if(e.key==='Escape')open('')}
  window.addEventListener('keydown',key)
@@ -70,8 +70,8 @@ function Embedded(){
  const {run,busy,me}=useApp(),[question,set]=useState(''),[reply,save]=useState<Row>()
  return <main className="widget stack"><a href="/" target="_blank" rel="noreferrer" className="brand">Relay</a><h2>How can we help?</h2>
  {me.demo&&<small>Local demo</small>}
- {reply&&<div className="stack" role="status"><p>{reply.body}</p>{reply.source&&<a target="_blank" rel="noreferrer" href={'/knowledge/'+reply.source.id}>Source · {reply.source.title}</a>}{reply.ticket&&<a target="_blank" rel="noreferrer" href={'/tickets/'+reply.ticket}>View ticket #{reply.ticket}</a>}</div>}
- <form className="stack" onSubmit={async e=>{e.preventDefault();const r=await run('chat',{body:question});if(r){save(r);set('')}}}><label>Message<input maxLength={3000} value={question} onChange={e=>set(e.target.value)} required/></label><Btn className="primary" type="submit" disabled={busy||!question.trim()}>Send</Btn></form><a target="_blank" rel="noreferrer" href="/new">Ask a human</a></main>
+ {reply&&<div className="stack" role="status"><p>{reply.body}</p>{reply.source?.id&&<a target="_blank" rel="noreferrer" href={'/knowledge/'+reply.source.id}>Source · {reply.source.title}</a>}{reply.ticket&&<a target="_blank" rel="noreferrer" href={'/tickets/'+reply.ticket}>View ticket #{reply.ticket}</a>}</div>}
+ <form className="stack" onSubmit={async e=>{e.preventDefault();const r=await run('chat',{mode:'auto',body:question});if(r){save(r);set('')}}}><label>Message<input maxLength={3000} value={question} onChange={e=>set(e.target.value)} required/></label><Btn className="primary" type="submit" disabled={busy||!question.trim()}>Send</Btn></form><a target="_blank" rel="noreferrer" href="/new">Ask a human</a></main>
 }
 function App(){
  const loc=useLocation(),go=useNavigate(),[toast,show]=useState(''),[busy,set]=useState(false),timer=useRef(0)
@@ -85,6 +85,7 @@ function App(){
  const logout=async(all:boolean)=>{if(await run(all?'logoutAll':'logout')){go('/login',{replace:true});location.reload()}}
  if(error)return <Problem text="Unable to connect"/>
  if(!me)return <Loading/>
+ if(!me.version)return <Problem text="Restart Relay with start-relay.cmd and use the new browser window."/>
  const user=me.user,[page,num,extra]=loc.pathname.slice(1).split('/'),id=num?Number(num):undefined
  const render=()=>{
  if(!page)return <Landing/>

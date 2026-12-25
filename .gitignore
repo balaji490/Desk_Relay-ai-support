@@ -10,3 +10,6 @@ __pycache__/
 screens/
 *.log
 *.zip
+
+.model-env/
+training/weights/

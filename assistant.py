@@ -1,4 +1,7 @@
 import re,math
+from fastapi import HTTPException
+from visibility import actual_articles
+from db import FIXTURES
 from db import Article,Chunk,Settings,Usage,Message
 from auth import require,field,limit
 from tickets import new_ticket,get_ticket
@@ -15,7 +18,7 @@ def retrieve(db,cfg,q):
     if not tokens or unsafe.search(q) or sensitive.search(q):
         return []
     v=Provider(cfg.embed).vector(cfg.embedding,q)
-    pool=db.query(Chunk,Article.title).join(Article)
+    pool=db.query(Chunk,Article.title).join(Article).filter(actual_articles())
     if v and db.bind.dialect.name=="postgresql":
         pool=pool.order_by(Chunk.embedding.cosine_distance(v)).limit(12)
     hits=[]
@@ -47,6 +50,9 @@ def answer(db,u,action,d):
     else:
         require(u.role=="customer")
         q=field(d,"body",3000)
+    if not agent and (not FIXTURES or d.get("mode")=="auto"):
+        from conversation import respond
+        return respond(db,u,cfg,q,d)
     choice=tokens=0
     hits=[]
     failed=False

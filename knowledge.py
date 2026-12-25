@@ -4,6 +4,7 @@ from fastapi import HTTPException
 from db import Article,Chunk,Settings,now
 from auth import require,field,audit
 from providers import Provider
+from visibility import documents
 from tickets import unpack
 
 def index(db,a,cfg):
@@ -27,7 +28,7 @@ def configure(db,u,d,cfg):
             setattr(cfg,provider,name)
             setattr(cfg,model,value)
             reindex|=provider=="embed"
-    price=d.get('price',0)
+    price=0
     require(type(price) in (int,float) and math.isfinite(price) and 0<=price<=100000,"Invalid price.",422)
     cfg.price=price
     audit(db,u,"Changed AI settings")
@@ -39,11 +40,11 @@ def manage(db,u,action,d):
     if action=="settings" and not configure(db,u,d,cfg):
         return {}
     if action in ("settings","index"):
-        for a in db.query(Article):
+        for a in documents(db):
             index(db,a,cfg)
         audit(db,u,"Re-indexed knowledge base")
         return {}
-    a=db.get(Article,d["id"]) if d.get("id") else Article()
+    a=documents(db).filter_by(id=d["id"]).first() if d.get("id") else Article()
     require(a,"Article unavailable.",404)
     if action=="delete":
         require(a.id)

@@ -14,7 +14,7 @@ const features=[
 const steps=[
  ['Add your knowledge','Upload a PDF or Markdown guide, or write an article directly in Relay.'],
  ['Start a conversation','Customers ask questions in their workspace or through your site’s chat widget.'],
- ['Take it from here','Unanswered questions and sensitive requests go to your team with the original message.']
+ ['Take it from here','Chat directly, ask about your own files, or choose to contact support for an account decision.']
 ]
 function Hero(){
  const reduced=useReducedMotion()

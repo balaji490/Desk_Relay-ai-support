@@ -19,12 +19,12 @@ export function Knowledge({id}:{id?:number}){
  {confirm&&<Modal title="Delete this article?" close={()=>ask(false)}><p>This removes it from future answers.</p><Btn className="danger" onClick={async()=>{if(await run('delete',{id},'Article deleted')){ask(false);go('/knowledge')}}}>Delete permanently</Btn></Modal>}</div>
 }
 export function Analytics(){
- const {data:{tickets,stats:s}}=useApp()
+ const {staff,data:{tickets,stats:s}}=useApp()
  const days=Array.from({length:7},(_,i)=>{const day=new Date();day.setDate(day.getDate()-6+i);return {name:day.toLocaleDateString('en-US',{weekday:'short'}),tickets:tickets.filter((x:Row)=>new Date(x.created*1000).toDateString()===day.toDateString()).length}})
  const replies=tickets.filter((t:Row)=>t.first_reply)
  const percent=(a:number,b:number)=>b?Math.round(a/b*100)+'%':'—'
- const stats=[['Tickets',tickets.length],['AI resolution',percent(s.answered,s.total)],['First response',replies.length?Math.round(replies.reduce((n:number,t:Row)=>n+t.first_reply-t.created,0)/60/replies.length)+' min':'—'],['Helpful ratings',percent(s.ratings.filter((n:number)=>n>0).length,s.ratings.length)],['AI cost · est.','$'+s.cost.toFixed(4)]]
- return <div className="stack"><Header title="Analytics" sub="All-time support performance"/><div className="metrics">{stats.map(([k,v])=><div className="panel" key={k}><small>{k}</small><h2>{v}</h2></div>)}</div><section className="panel stack"><h3>Ticket volume · last 7 days</h3><ResponsiveContainer width="100%" height={260} debounce={30}><BarChart data={days}><CartesianGrid vertical={false} stroke="#ddd6ca"/><XAxis dataKey="name" tick={{fontSize:12,fill:'#514b42'}}/><YAxis tick={{fontSize:12,fill:'#514b42'}} width={28} allowDecimals={false}/><Tooltip cursor={{fill:'#f4efe6'}}/><Bar isAnimationActive={false} dataKey="tickets" fill="#1f4d3a" radius={[6,6,0,0]}/></BarChart></ResponsiveContainer></section><p>AI resolution counts questions answered without immediate handoff. First response is the average time to a public staff reply. Costs use your configured blended token price and exclude embeddings.</p></div>
+ const stats=[['Tickets',tickets.length],['Answered in chat',percent(s.answered,s.total)],['First response',replies.length?Math.round(replies.reduce((n:number,t:Row)=>n+t.first_reply-t.created,0)/replies.length)+' sec':'—'],['Helpful ratings',percent(s.ratings.filter((n:number)=>n>0).length,s.ratings.length)],['Reported tokens',s.tokens||'—']]
+ return <div className="stack"><Header title="Analytics" sub={(staff?"Workspace":"Your activity")+" · Updated "+date(s.updated)}/><div className="metrics">{stats.map(([k,v])=><div className="panel" key={k}><small>{k}</small><h2>{v}</h2></div>)}</div><section className="panel stack"><h3>Ticket volume · last 7 days</h3>{days.some(d=>d.tickets)?<ResponsiveContainer width="100%" height={260} debounce={30}><BarChart data={days}><CartesianGrid vertical={false} stroke="#ddd6ca"/><XAxis dataKey="name" tick={{fontSize:12,fill:'#514b42'}}/><YAxis tick={{fontSize:12,fill:'#514b42'}} width={28} allowDecimals={false}/><Tooltip cursor={{fill:'#f4efe6'}}/><Bar isAnimationActive={false} dataKey="tickets" fill="#1f4d3a" radius={[6,6,0,0]}/></BarChart></ResponsiveContainer>:<p>No tickets in the last seven days.</p>}</section><p>Relay answered {s.answered} of {s.total} questions. First response measures the time to a public staff reply. Only reported generation tokens are counted. Billing data is unavailable.</p></div>
 }
 export function Profile(){
  const {user,run,logout}=useApp()
@@ -50,7 +50,7 @@ function Picker({form,set,embed=false}:{form:Row,set:(d:Row)=>void,embed?:boolea
 }
 export function Settings(){
  const {data,run,busy}=useApp(),[form,set]=useState<Row>(data.settings)
- return <div className="stack"><Header title="AI settings" sub="Changing embeddings rebuilds the full index. Provider keys stay on the server."/><div className="grid gap-4 md:grid-cols-2"><Picker form={form} set={set}/><Picker form={form} set={set} embed/></div><label>Estimated USD per million tokens<input type="number" min="0" value={form.price} onChange={e=>set({...form,price:Number(e.target.value)})}/></label><Btn className="primary" disabled={busy||!form.model||!form.embedding} onClick={()=>run('settings',form,'Settings saved')}>Save settings</Btn></div>
+ return <div className="stack"><Header title="AI settings" sub="Changing embeddings rebuilds the full index. Provider keys stay on the server."/><div className="grid gap-4 md:grid-cols-2"><Picker form={form} set={set}/><Picker form={form} set={set} embed/></div><Btn className="primary" disabled={busy||!form.model||!form.embedding} onClick={()=>run('settings',form,'Settings saved')}>Save settings</Btn></div>
 }
 export function Widget(){
  const code='<iframe src="'+location.origin+'/widget" title="Relay support" width="360" height="560" style="border:0;max-width:100%"></iframe>'
