@@ -96,6 +96,8 @@ def send_link(db,email,kind,role=None):
     return {}
 
 def authenticate(db,action,d,response):
+    if DEMO and action=="login" and d.get("demoRole") in ("customer","agent","admin"):
+        return signin(db,response,db.query(User).filter_by(email=d["demoRole"]+"@relay.test").one())
     if action in ('reset','verify','invite'):
         t=db.get(Token,digest(field(d,"token")))
         require(t and t.expires>now() and t.purpose==action,"Link expired or already used.",400)
@@ -174,4 +176,5 @@ def account(db,u,s,action,d,response):
     else:
         raise HTTPException(404)
     return {}
+
 

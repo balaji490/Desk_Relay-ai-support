@@ -137,6 +137,10 @@ def state(db,u):
         data["history"]=[dict(id=m.id,body=m.body,source=m.sources[0] if m.sources else None,mine=bool(m.author),score=ratings.get(m.id)) for m in history if m.author==u.id or (m.sources and m.sources[0].get("owner")==u.id)][-60:]
     if u.role=="admin":
         data.update(audit=db.query(Audit).order_by(Audit.id.desc()).limit(200).all(),settings=db.get(Settings,1))
+    if staff:
+        from db import Usage
+        results=db.query(Usage).filter(Usage.user.in_([p.id for p in people if p.role=="customer"])).all()
+        data["stats"]=dict(total=len(results),answered=sum(x.answered for x in results),cost=sum(x[0] for x in db.query(Usage.cost)),ratings=[x[0] for x in db.query(Rating.score)])
     return data
 
 @router.get("/api/state")
@@ -164,5 +168,7 @@ async def updates(ws:WebSocket):
             await asyncio.sleep(2)
     except (WebSocketDisconnect,RuntimeError,OSError):
         pass
+
+
 
 
