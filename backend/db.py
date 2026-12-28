@@ -8,7 +8,7 @@ load_dotenv(ENV_FILE)
 env=os.getenv
 DEMO=env('DEMO')=='1'
 FIXTURES=DEMO and env('RELAY_FIXTURES')=='1'
-ORIGIN=env('ORIGIN','http://127.0.0.1:8000').rstrip('/')
+ORIGIN=(env('ORIGIN') or env('RENDER_EXTERNAL_URL') or 'http://127.0.0.1:8000').rstrip('/')
 URL=env("DATABASE_URL") or "sqlite:///"+(ROOT/"relay.db").as_posix()
 engine=create_engine(URL,pool_pre_ping=True)
 Session=sessionmaker(engine,expire_on_commit=False)

@@ -2,7 +2,19 @@
 
 Relay’s interactive headset, orbital tracks, profile ribbon and miniatures use Three.js, custom GLSL and GSAP. The landing page uses Lenis for wheel scrolling. Lighting uses [Studio Small 08](https://polyhaven.com/a/studio_small_08) by Sergej Majboroda, Poly Haven (CC0), served from local assets. Reduce motion in Profile or in your operating system to use static artwork and native scrolling.
 
-Relay serves its web interface, JSON API and WebSocket from one Windows loopback address. The normal workspace starts without sample identities, invented tickets or example articles. The test runners use isolated temporary databases.
+The local Windows installation serves its web interface, JSON API and WebSocket from one Windows loopback address. The normal workspace starts without sample identities, invented tickets or example articles. The test runners use isolated temporary databases.
+
+## Render deployment
+
+[Open Relay](https://desk-relay-ai-support.onrender.com) · [Check API health](https://desk-relay-ai-support.onrender.com/api/health)
+
+This deployment is a preview. Without a persistent database, accounts, tickets and settings are stored in SQLite and are lost when the free instance spins down, restarts or redeploys. Use test data only.
+
+Render builds the root [Dockerfile](Dockerfile) on pushes to `main`. The Node 22 stage checks TypeScript and builds the frontend. The Python stage runs Alembic migrations and starts FastAPI, which serves the website and API together. After deployment, check that `/api/health` returns `{"ok":true}` and the login page loads.
+
+Relay uses Render's HTTPS URL by default. For a custom domain, set `ORIGIN` to the exact public HTTPS origin. Before using real customer data, configure persistent PostgreSQL, email delivery and the other services in the [online deployment checklist](DEPLOY.md#later-online-deployment-checklist).
+
+If Vite reports a missing native Rollup or esbuild module, check that `frontend/package-lock.json` includes `@rollup/rollup-linux-x64-gnu` and `@esbuild/linux-x64` at the versions required by their parent packages. From the repository root, run `docker build --target web .` to test the Linux build.
 
 ## Using Relay on another laptop
 
