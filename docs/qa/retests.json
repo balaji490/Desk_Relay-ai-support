@@ -1,0 +1,26 @@
+{
+  "benchmarkUI": {
+    "stage": "benchmark-ui",
+    "status": "PASS",
+    "seconds": 65.63,
+    "change": "Wait for the chat title and textarea before measuring fonts after the policies redirect."
+  },
+  "gemini": {
+    "status": "PASS",
+    "model": "gemini-flash-lite-latest",
+    "eligible": 12,
+    "input": "What is 17 + 24?",
+    "answer": "41",
+    "totalTokens": 18
+  },
+  "push": {
+    "status": "FAIL",
+    "attempts": 5,
+    "simulation": "Chrome DevTools push after closing the Relay tab",
+    "permission": "granted",
+    "eventReceived": true,
+    "showNotification": "resolved",
+    "getNotifications": [],
+    "fullyExitedBrowser": "NOT TESTED"
+  }
+}

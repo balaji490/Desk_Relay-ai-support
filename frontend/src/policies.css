@@ -1,0 +1,18 @@
+.book section{gap:14px}
+.book section+section{margin-top:12px}
+.book section h2{font-size:22px;display:flex;align-items:center;gap:10px}
+.book section h2 small{font-size:13px;letter-spacing:0;background:#e5ede4;color:var(--green);padding:4px 9px;border-radius:20px}
+.book article{gap:10px}
+.book article p,.event-details,.notice-preview p,.announcement-item p{white-space:pre-wrap}
+.book .policy-remove{flex:none;color:#a63519;font-size:13px;min-height:36px}
+.book .policy-remove:hover:not(:disabled){background:#fce7db}
+.book .policy-empty{justify-content:flex-start;padding:22px;border-radius:16px;border:1px dashed #b8cabb;background:#eff4ed;color:var(--green)}
+.policy-empty svg,.audience svg{flex:none}
+.policy-empty p,.book section>div>p{font-size:14px;margin-top:4px}
+.audience{display:flex;gap:10px;align-items:center;font-weight:600;font-size:14px;color:var(--green);background:#e4efe5;padding:12px 15px;border-radius:13px}
+.notice-preview,.announcement-item{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff;gap:6px}
+.announcement-item.unseen{border-left:4px solid var(--green)}
+.announcement-item p{font-size:15px}
+.announcement-item small,.notice-preview small{color:var(--green);font-weight:600}
+.announcement-link{display:block;text-decoration:underline;color:var(--green);text-align:left;font-weight:600}
+.event-details{padding:10px 0;color:var(--ink)}

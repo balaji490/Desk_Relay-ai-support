@@ -1,0 +1,25 @@
+{
+  "frontend and QA build": {
+    "files": 102,
+    "matches": 0
+  },
+  "local logs": {
+    "files": 37,
+    "matches": 0
+  },
+  "Git blobs": {
+    "files": 154,
+    "matches": 0
+  },
+  "Git commit messages": {
+    "files": 1,
+    "matches": 0
+  },
+  "Git index changes": {
+    "files": 1,
+    "matches": 0
+  },
+  "tracked private env files": 0,
+  "commits": 11,
+  "env ignored": true
+}

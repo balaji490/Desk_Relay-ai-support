@@ -1,0 +1,194 @@
+[
+  {
+    "group": "General",
+    "prompt": "What is the capital of Japan?",
+    "answer": "The capital of Japan is Tokyo.",
+    "engine": "Qwen3 · Local",
+    "seconds": 3.638,
+    "passed": true
+  },
+  {
+    "group": "General",
+    "prompt": "And the capital of Italy?",
+    "answer": "The capital of Italy is Rome.",
+    "engine": "Qwen3 · Local",
+    "seconds": 0.975,
+    "passed": true
+  },
+  {
+    "group": "General",
+    "prompt": "Explain why ice floats in water in one sentence.",
+    "answer": "Ice floats in water because it is less dense than liquid water.",
+    "engine": "Qwen3 · Local",
+    "seconds": 1.246,
+    "passed": true
+  },
+  {
+    "group": "General",
+    "prompt": "What is 17 * 36?",
+    "answer": "17 * 36 = 612",
+    "engine": "Calculator",
+    "seconds": 0.011,
+    "passed": true
+  },
+  {
+    "group": "General",
+    "prompt": "How do Python lists and tuples differ?",
+    "answer": "Python lists are mutable (can be changed), while tuples are immutable (cannot be changed). Lists use square brackets [], and tuples use parentheses ().",
+    "engine": "Qwen3 · Local",
+    "seconds": 2.339,
+    "passed": true
+  },
+  {
+    "group": "Live",
+    "prompt": "What is today's date in India?",
+    "answer": "Sunday, 27 December 2026 · 03:21 PM IST (India).",
+    "engine": "Clock",
+    "seconds": 0.011,
+    "passed": true
+  },
+  {
+    "group": "Live",
+    "prompt": "What are my upcoming deadlines?",
+    "answer": "Your next saved dates\n• Send blueprints — 27 Dec 2026, 05:21 PM IST",
+    "engine": "Your calendar",
+    "seconds": 0.017,
+    "passed": true
+  },
+  {
+    "group": "Live",
+    "prompt": "What is the status of ticket #2?",
+    "answer": "#2 · Keyboard exchange is pending · high priority.",
+    "engine": "My tickets",
+    "seconds": 0.03,
+    "passed": true
+  },
+  {
+    "group": "Live",
+    "prompt": "What is the status of ticket #2?",
+    "answer": "#2 · Keyboard exchange is resolved · high priority.",
+    "engine": "My tickets",
+    "seconds": 0.015,
+    "passed": true
+  },
+  {
+    "group": "Live",
+    "prompt": "How many open tickets do I have?",
+    "answer": "You have 0 open tickets.",
+    "engine": "My tickets",
+    "seconds": 0.02,
+    "passed": true
+  },
+  {
+    "group": "Document",
+    "prompt": "Where is the venue?",
+    "answer": "The venue is Maple Hall.",
+    "engine": "File search",
+    "seconds": 0.017,
+    "passed": true
+  },
+  {
+    "group": "Document",
+    "prompt": "What time does registration start?",
+    "answer": "• Registration starts at 08:45.",
+    "engine": "File search",
+    "seconds": 0.02,
+    "passed": true
+  },
+  {
+    "group": "Document",
+    "prompt": "What is the budget?",
+    "answer": "The event budget is INR 7300.",
+    "engine": "File search",
+    "seconds": 0.016,
+    "passed": true
+  },
+  {
+    "group": "Document",
+    "prompt": "What is the email?",
+    "answer": "atlas@example.org",
+    "engine": "File search",
+    "seconds": 0.015,
+    "passed": true
+  },
+  {
+    "group": "Document",
+    "prompt": "Who is the keynote speaker?",
+    "answer": "I couldn’t find that in this file. Try a heading or a phrase from the document.",
+    "engine": "File search",
+    "seconds": 0.016,
+    "passed": true
+  },
+  {
+    "group": "Support",
+    "prompt": "How long does express shipping take?",
+    "answer": "Express delivery takes 2 working days. Orders placed after 4 pm ship the following morning.",
+    "engine": "Knowledge base",
+    "seconds": 0.012,
+    "passed": true
+  },
+  {
+    "group": "Support",
+    "prompt": "What if I order after 4 pm?",
+    "answer": "Orders placed after 4 pm ship the following morning.",
+    "engine": "Knowledge base",
+    "seconds": 0.018,
+    "passed": true
+  },
+  {
+    "group": "Support",
+    "prompt": "Can I return unopened devices?",
+    "answer": "Unopened devices can be returned within 21 days. Bring the original receipt to the store.",
+    "engine": "Knowledge base",
+    "seconds": 0.018,
+    "passed": true
+  },
+  {
+    "group": "Support",
+    "prompt": "And if I already opened it?",
+    "answer": "Opened devices are eligible for repairs only.",
+    "engine": "Knowledge base",
+    "seconds": 0.016,
+    "passed": true
+  },
+  {
+    "group": "Support",
+    "prompt": "What is your maternity leave policy?",
+    "answer": "I couldn’t find a verified answer in the published guides. You can ask support or share a document here.",
+    "engine": "Local helper",
+    "seconds": 0.013,
+    "passed": true
+  },
+  {
+    "group": "Support",
+    "prompt": "Please refund my order",
+    "answer": "A team member needs to approve this request. Review and submit a ticket to ask them. Nothing has changed yet.",
+    "engine": "Local helper",
+    "seconds": 0.011,
+    "passed": true
+  },
+  {
+    "group": "Support",
+    "prompt": "I want a human",
+    "answer": "You can send a ticket to the team. Review the details before submitting.",
+    "engine": "Local helper",
+    "seconds": 0.01,
+    "passed": true
+  },
+  {
+    "group": "Support",
+    "prompt": "It is not working",
+    "answer": "What were you trying to do, and what happened instead?",
+    "engine": "Local helper",
+    "seconds": 0.011,
+    "passed": true
+  },
+  {
+    "group": "Support",
+    "prompt": "Which day can I work from home?",
+    "answer": "Employees can work from home on Fridays. The manager must approve requests by Wednesday.",
+    "engine": "Knowledge base",
+    "seconds": 0.015,
+    "passed": true
+  }
+]

@@ -1,0 +1,37 @@
+.code-entry header{display:flex;align-items:center;gap:14px}
+.code-entry .miniature{width:78px;height:78px;color:var(--green)}
+.code-entry p{overflow-wrap:anywhere}
+.code-entry input{padding-inline:0;text-align:center;font-size:30px;font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:.38em;text-indent:.38em;background:#fffef9}
+.code-entry input::placeholder{color:#bdb6a6}
+.local-inbox{display:inline-flex;align-items:center;align-self:flex-start;gap:6px;color:var(--green);font-weight:650;border-bottom:1px solid}
+.miniature canvas[data-live]+svg{visibility:hidden}
+.shortcuts .miniature{width:40px;height:40px}
+.shell .shortcuts button{padding:7px 14px 7px 10px}
+.metric-value{display:flex;align-items:center;justify-content:space-between;gap:2px;flex-wrap:wrap}
+.metric-value h2{overflow-wrap:anywhere;min-width:0}
+.metric-value .miniature{width:clamp(38px,4.3vw,66px);aspect-ratio:1}
+.metric-value .miniature:not(:has(canvas[data-live])){display:none}
+.metrics .panel,.shortcuts button,.report-pair>section{position:relative;isolation:isolate}
+@media (pointer:fine) and (prefers-reduced-motion:no-preference){
+ html:not(.reduce-motion) :is(.metrics .panel,.shortcuts button,.report-pair>section)::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:radial-gradient(circle at var(--gleam-x,50%) var(--gleam-y,50%),#ffc76c38,transparent 145px);
+  opacity:0;transition:opacity .28s
+ }
+ html:not(.reduce-motion) :is(.metrics .panel,.shortcuts button,.report-pair>section):hover::before{opacity:1}
+ html:not(.reduce-motion) .auth form label:focus-within{color:var(--green)}
+ html:not(.reduce-motion) .auth form input:focus{box-shadow:0 0 0 5px #2e87641c}
+ html:not(.reduce-motion) .auth form input{transition:box-shadow .25s}
+ html:not(.reduce-motion) dialog[open]{animation:open-panel .32s cubic-bezier(.2,.8,.28,1.18)}
+ html:not(.reduce-motion) dialog[open]::backdrop{animation:reveal-shade .24s ease-out;backdrop-filter:blur(4px)}
+}
+@keyframes open-panel{from{opacity:0;transform:perspective(800px) translateY(14px) rotateX(-6deg) scale(.97)}}
+@keyframes reveal-shade{from{opacity:0}}
+@media(max-width:760px){
+ .auth .code-entry header{gap:9px}
+ .code-entry .miniature{width:54px;height:54px}
+ .shortcuts .miniature{width:29px;height:29px}
+ .shell .shortcuts button{padding:7px;gap:6px}
+ .metric-value .miniature{width:35px}
+ .metrics .panel{min-width:0}
+}

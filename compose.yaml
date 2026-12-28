@@ -1,4 +1,15 @@
+name: relay-local
 services:
+  mailpit:
+    image: axllent/mailpit:v1.27
+    ports: ["127.0.0.1:8025:8025"]
+    environment:
+      MP_MAX_MESSAGES: "200"
+      MP_DISABLE_VERSION_CHECK: "true"
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
+      interval: 5s
+      retries: 20
   postgres:
     image: pgvector/pgvector:pg17
     environment:
@@ -16,13 +27,37 @@ services:
       interval: 3s
       retries: 20
   app:
-    build: .
-    ports: ["127.0.0.1:8417:8000"]
-    env_file: .env
+    build:
+      context: .
+      dockerfile: Dockerfile.local
+    ports: ["127.0.0.1:18417:8000"]
     environment:
+      DEMO: "1"
+      RELAY_EMAIL_CODE: "1"
+      RELAY_GMAIL_RECIPIENT: ${RELAY_GMAIL_RECIPIENT:-}
+      RELAY_GMAIL_FROM: ${SMTP_FROM:-}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      RELAY_FIXTURES: "1"
+      ORIGIN: http://localhost:18417
+      DEMO_PASSWORD: ${RELAY_DEMO_PASSWORD:?Set RELAY_DEMO_PASSWORD}
+      DEMO_ADMIN_PASSWORD: ${RELAY_DEMO_ADMIN_PASSWORD:-}
+      GOOGLE_CLIENT_ID: ""
+      RELAY_MAILPIT: "1"
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      SMTP_FROM: relay@example.test
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      VAPID_PRIVATE_KEY: ${RELAY_VAPID_PRIVATE_KEY:-}
+      VAPID_SUBJECT: ${RELAY_VAPID_SUBJECT:-mailto:relay@example.test}
       DATABASE_URL: postgresql+psycopg://postgres:${POSTGRES_PASSWORD}@postgres/relay
       REDIS_URL: redis://redis:6379/0
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health',timeout=3)"]
+      interval: 5s
+      retries: 20
     depends_on:
+      mailpit: {condition: service_healthy}
       postgres: {condition: service_healthy}
       redis: {condition: service_healthy}
 volumes:

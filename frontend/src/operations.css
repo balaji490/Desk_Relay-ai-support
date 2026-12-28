@@ -1,0 +1,51 @@
+.admin-shell>aside{gap:16px;padding-top:20px}
+.admin-shell nav{gap:3px}
+.admin-shell nav a{padding:9px 12px;font-size:14px}
+.workspace-name{padding:0 12px 12px;color:var(--green);border-bottom:1px solid var(--line)}
+.top-profile{display:flex;align-items:center;gap:7px;font-size:14px;max-width:180px;white-space:nowrap;overflow:hidden}
+.admin-shell .content{max-width:1400px;padding:30px 3.5% 64px}
+.admin-shell .content header p{max-width:70ch;font-size:15px}
+.records{border:1px solid var(--line);border-radius:16px;background:var(--paper);overflow:hidden}
+.records .gridtools,.records footer{padding:14px 18px;gap:10px}
+.gridtools select,.records footer select{width:auto;max-width:100%}
+.gridsearch{flex:1 1 210px;display:flex;align-items:center;gap:10px;padding-left:12px;border-radius:10px;border:1px solid #b8ae9f}
+.gridsearch input{border:none;margin:0;padding-left:0}
+.gridsearch:focus-within{outline:2px solid var(--green)}
+.gridsearch input:focus{outline:none}
+.scrolltable{overflow:auto}
+.records table{width:100%;text-align:left;font-size:14px;border-collapse:collapse}
+.records th,.records td{border-block:1px solid #e4ded4;padding:13px 16px;min-width:95px;max-width:39ch;overflow-wrap:break-word}
+.records th{background:#f2eee5;color:var(--grey);font-size:13px;padding-block:0}
+.records th button{display:flex;align-items:center;gap:6px;white-space:nowrap;min-height:44px}
+.records th[aria-sort=ascending],.records th[aria-sort=descending]{color:var(--green);background:#e8eee5}
+.records td:first-child{min-width:165px}
+.records tr:hover td,.records tr:target td{background:#f7f4ec}
+.records select,.records input,.records .btn{padding:9px 11px;font-size:14px;min-height:38px}
+.records td select{min-width:110px}
+.records td .btn{white-space:nowrap}
+.records footer .btn{border:1px solid var(--line)}
+.no-rows{text-align:center;padding:48px 12px;border-bottom:1px solid var(--line)}
+.report-pair{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(250px,1fr);gap:16px}
+.report-pair a.line{border-bottom:1px solid var(--line);padding-bottom:14px;font-size:14px}
+.report-pair a.line b{font-size:21px}
+.report .metrics{grid-template-columns:repeat(4,1fr)}
+.report .metrics .panel:first-child{background:var(--green);color:white}
+.report .metrics .panel:first-child small{color:#ecf4ec}
+.report .metrics h2{font-size:32px}
+.report input{max-width:100%}
+input[type=color]{height:48px;padding:5px;cursor:pointer}
+input[type=range]{padding-inline:0}
+.chat .bubble footer{align-items:center}
+.chat .bubble footer b{font-size:13px}
+@media(max-width:1100px){.report-pair{grid-template-columns:1fr}.report .metrics{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){
+ .top-profile{display:none}
+ .admin-shell .content{padding:22px 4%}
+ .records .gridtools,.records footer{padding:12px}
+ .records .gridtools label{flex:1 1 145px}
+ .records .gridtools .gridsearch{flex-basis:100%}
+ .report .metrics .panel{padding:13px}
+ .report .metrics h2{font-size:25px}
+ .report .actions label{flex-basis:140px}
+ .records th,.records td{padding-inline:12px}
+}

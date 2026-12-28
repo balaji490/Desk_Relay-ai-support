@@ -1,0 +1,362 @@
+[
+  {
+    "name": "test_handbook_answers_and_no_fictional_events",
+    "suite": "tests.test_agenda",
+    "seconds": "1.128",
+    "status": "PASS"
+  },
+  {
+    "name": "test_reminders_permissions_and_clock",
+    "suite": "tests.test_agenda",
+    "seconds": "1.191",
+    "status": "PASS"
+  },
+  {
+    "name": "test_dates_are_drafts_until_saved",
+    "suite": "tests.test_agenda",
+    "seconds": "0.417",
+    "status": "PASS"
+  },
+  {
+    "name": "test_health",
+    "suite": "tests.test_api",
+    "seconds": "0.013",
+    "status": "PASS"
+  },
+  {
+    "name": "test_security",
+    "suite": "tests.test_api",
+    "seconds": "0.870",
+    "status": "PASS"
+  },
+  {
+    "name": "test_links",
+    "suite": "tests.test_api",
+    "seconds": "1.161",
+    "status": "PASS"
+  },
+  {
+    "name": "test_ticket_security",
+    "suite": "tests.test_api",
+    "seconds": "0.977",
+    "status": "PASS"
+  },
+  {
+    "name": "test_ai",
+    "suite": "tests.test_api",
+    "seconds": "0.941",
+    "status": "PASS"
+  },
+  {
+    "name": "test_knowledge",
+    "suite": "tests.test_api",
+    "seconds": "0.873",
+    "status": "PASS"
+  },
+  {
+    "name": "test_isolation_and_files",
+    "suite": "tests.test_api",
+    "seconds": "0.870",
+    "status": "PASS"
+  },
+  {
+    "name": "test_invitation_role_revocation_and_expiry",
+    "suite": "tests.test_api",
+    "seconds": "1.209",
+    "status": "PASS"
+  },
+  {
+    "name": "test_live_adapter_contracts",
+    "suite": "tests.test_api",
+    "seconds": "0.001",
+    "status": "PASS"
+  },
+  {
+    "name": "test_bad_origin_and_offline_provider",
+    "suite": "tests.test_api",
+    "seconds": "0.399",
+    "status": "PASS"
+  },
+  {
+    "name": "test_pdf_followup_auth_and_private_sources",
+    "suite": "tests.test_conversation",
+    "seconds": "1.634",
+    "status": "PASS"
+  },
+  {
+    "name": "test_normal_chat_and_review_are_inline",
+    "suite": "tests.test_conversation",
+    "seconds": "0.639",
+    "status": "PASS"
+  },
+  {
+    "name": "test_ticket_attachment_is_reusable",
+    "suite": "tests.test_conversation",
+    "seconds": "0.547",
+    "status": "PASS"
+  },
+  {
+    "name": "test_bad_file_rolls_back",
+    "suite": "tests.test_conversation",
+    "seconds": "0.703",
+    "status": "PASS"
+  },
+  {
+    "name": "test_docx",
+    "suite": "tests.test_conversation",
+    "seconds": "0.006",
+    "status": "PASS"
+  },
+  {
+    "name": "test_history_and_document_boundary",
+    "suite": "tests.test_conversation",
+    "seconds": "0.707",
+    "status": "PASS"
+  },
+  {
+    "name": "test_generation_contracts[OpenAI-body0]",
+    "suite": "tests.test_conversation",
+    "seconds": "0.003",
+    "status": "PASS"
+  },
+  {
+    "name": "test_generation_contracts[Gemini-body1]",
+    "suite": "tests.test_conversation",
+    "seconds": "0.002",
+    "status": "PASS"
+  },
+  {
+    "name": "test_generation_contracts[Anthropic-body2]",
+    "suite": "tests.test_conversation",
+    "seconds": "0.001",
+    "status": "PASS"
+  },
+  {
+    "name": "test_generation_contracts[Ollama-body3]",
+    "suite": "tests.test_conversation",
+    "seconds": "0.001",
+    "status": "PASS"
+  },
+  {
+    "name": "test_starter_examples",
+    "suite": "tests.test_conversation",
+    "seconds": "0.008",
+    "status": "PASS"
+  },
+  {
+    "name": "test_live_state_excludes_demo_data",
+    "suite": "tests.test_conversation",
+    "seconds": "0.544",
+    "status": "PASS"
+  },
+  {
+    "name": "test_only_explicit_tickets_and_no_handbook_dashboard",
+    "suite": "tests.test_customer_flow",
+    "seconds": "0.721",
+    "status": "PASS"
+  },
+  {
+    "name": "test_leave_wording_and_policy_context",
+    "suite": "tests.test_customer_flow",
+    "seconds": "0.698",
+    "status": "PASS"
+  },
+  {
+    "name": "test_published_policy_beats_demo_and_unknown_leave_stays_unknown",
+    "suite": "tests.test_customer_flow",
+    "seconds": "0.670",
+    "status": "PASS"
+  },
+  {
+    "name": "test_refund_policy_question_is_not_a_request_for_money",
+    "suite": "tests.test_customer_flow",
+    "seconds": "0.001",
+    "status": "PASS"
+  },
+  {
+    "name": "test_push_delivery",
+    "suite": "tests.test_delivery",
+    "seconds": "0.607",
+    "status": "PASS"
+  },
+  {
+    "name": "test_cookies_and_google",
+    "suite": "tests.test_delivery",
+    "seconds": "0.794",
+    "status": "PASS"
+  },
+  {
+    "name": "test_launcher_reserves_only_loopback",
+    "suite": "tests.test_launch",
+    "seconds": "0.004",
+    "status": "PASS"
+  },
+  {
+    "name": "test_launcher_uses_selected_url",
+    "suite": "tests.test_launch",
+    "seconds": "0.017",
+    "status": "PASS"
+  },
+  {
+    "name": "test_policy_lifecycle",
+    "suite": "tests.test_portal",
+    "seconds": "1.561",
+    "status": "PASS"
+  },
+  {
+    "name": "test_removed_sample_stops_answering",
+    "suite": "tests.test_portal",
+    "seconds": "1.003",
+    "status": "PASS"
+  },
+  {
+    "name": "test_announcement_and_event_delivery",
+    "suite": "tests.test_portal",
+    "seconds": "2.342",
+    "status": "PASS"
+  },
+  {
+    "name": "test_bad_signup[data0]",
+    "suite": "tests.test_qa",
+    "seconds": "0.018",
+    "status": "PASS"
+  },
+  {
+    "name": "test_bad_signup[data1]",
+    "suite": "tests.test_qa",
+    "seconds": "0.022",
+    "status": "PASS"
+  },
+  {
+    "name": "test_bad_signup[data2]",
+    "suite": "tests.test_qa",
+    "seconds": "0.021",
+    "status": "PASS"
+  },
+  {
+    "name": "test_bad_signup[data3]",
+    "suite": "tests.test_qa",
+    "seconds": "0.021",
+    "status": "PASS"
+  },
+  {
+    "name": "test_bad_signup[data4]",
+    "suite": "tests.test_qa",
+    "seconds": "0.024",
+    "status": "PASS"
+  },
+  {
+    "name": "test_bad_signup[data5]",
+    "suite": "tests.test_qa",
+    "seconds": "0.024",
+    "status": "PASS"
+  },
+  {
+    "name": "test_bad_signup[data6]",
+    "suite": "tests.test_qa",
+    "seconds": "0.020",
+    "status": "PASS"
+  },
+  {
+    "name": "test_local_signup_and_login_without_mail",
+    "suite": "tests.test_qa",
+    "seconds": "0.973",
+    "status": "PASS"
+  },
+  {
+    "name": "test_pending_local_customer_needs_password_and_old_link_expires",
+    "suite": "tests.test_qa",
+    "seconds": "1.186",
+    "status": "PASS"
+  },
+  {
+    "name": "test_direct_signin_requires_demo",
+    "suite": "tests.test_qa",
+    "seconds": "0.445",
+    "status": "PASS"
+  },
+  {
+    "name": "test_verify_reset_expired_replay_and_sessions",
+    "suite": "tests.test_qa",
+    "seconds": "2.913",
+    "status": "PASS"
+  },
+  {
+    "name": "test_auth_throttle",
+    "suite": "tests.test_qa",
+    "seconds": "0.241",
+    "status": "PASS"
+  },
+  {
+    "name": "test_google_local_contract",
+    "suite": "tests.test_qa",
+    "seconds": "0.403",
+    "status": "PASS"
+  },
+  {
+    "name": "test_invite_expiration_and_reuse",
+    "suite": "tests.test_qa",
+    "seconds": "0.852",
+    "status": "PASS"
+  },
+  {
+    "name": "test_wrong_credentials_and_single_session_logout",
+    "suite": "tests.test_qa",
+    "seconds": "2.167",
+    "status": "PASS"
+  },
+  {
+    "name": "test_role_matrix",
+    "suite": "tests.test_qa",
+    "seconds": "1.346",
+    "status": "PASS"
+  },
+  {
+    "name": "test_privacy_reopen_and_review",
+    "suite": "tests.test_qa",
+    "seconds": "1.555",
+    "status": "PASS"
+  },
+  {
+    "name": "test_two_agent_replies",
+    "suite": "tests.test_qa",
+    "seconds": "1.589",
+    "status": "PASS"
+  },
+  {
+    "name": "test_ai_defensive_cases",
+    "suite": "tests.test_qa",
+    "seconds": "0.991",
+    "status": "PASS"
+  },
+  {
+    "name": "test_tables",
+    "suite": "tests.test_schema",
+    "seconds": "0.009",
+    "status": "PASS"
+  },
+  {
+    "name": "test_code_before_session_and_reset",
+    "suite": "tests.test_signin_code",
+    "seconds": "1.869",
+    "status": "PASS"
+  },
+  {
+    "name": "test_failed_attempts_expiry_and_resend",
+    "suite": "tests.test_signin_code",
+    "seconds": "1.343",
+    "status": "PASS"
+  },
+  {
+    "name": "test_smtp_failure_does_not_sign_in",
+    "suite": "tests.test_signin_code",
+    "seconds": "0.831",
+    "status": "PASS"
+  },
+  {
+    "name": "test_only_approved_address_uses_gmail",
+    "suite": "tests.test_signin_code",
+    "seconds": "0.078",
+    "status": "PASS"
+  }
+]

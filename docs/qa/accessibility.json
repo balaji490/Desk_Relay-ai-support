@@ -1,0 +1,1233 @@
+{
+  "screens": [
+    "public / 1440",
+    "public / 360",
+    "public /login 1440",
+    "public /login 360",
+    "public /signup 1440",
+    "public /signup 360",
+    "public /forgot 1440",
+    "public /forgot 360",
+    "public /reset 1440",
+    "public /reset 360",
+    "public /verify 1440",
+    "public /verify 360",
+    "public /invite 1440",
+    "public /invite 360",
+    "public /widget 1440",
+    "public /widget 360",
+    "public /error 1440",
+    "public /error 360",
+    "public /missing 1440",
+    "public /missing 360",
+    "customer /chat 1440",
+    "customer /chat 360",
+    "customer /new 1440",
+    "customer /new 360",
+    "customer /tickets 1440",
+    "customer /tickets 360",
+    "customer /tickets/1 1440",
+    "customer /tickets/1 360",
+    "customer /calendar 1440",
+    "customer /calendar 360",
+    "customer /profile 1440",
+    "customer /profile 360",
+    "customer /knowledge 1440",
+    "customer /knowledge 360",
+    "customer /knowledge/1 1440",
+    "customer /knowledge/1 360",
+    "customer /analytics 1440",
+    "customer /analytics 360",
+    "agent /inbox 1440",
+    "agent /inbox 360",
+    "agent /tickets/4 1440",
+    "agent /tickets/4 360",
+    "agent /policies 1440",
+    "agent /policies 360",
+    "admin /overview 1440",
+    "admin /overview 360",
+    "admin /analytics 1440",
+    "admin /analytics 360",
+    "admin /team 1440",
+    "admin /team 360",
+    "admin /gaps 1440",
+    "admin /gaps 360",
+    "admin /audit 1440",
+    "admin /audit 360",
+    "admin /company 1440",
+    "admin /company 360",
+    "admin /settings 1440",
+    "admin /settings 360",
+    "admin /embed 1440",
+    "admin /embed 360",
+    "admin /policies 1440",
+    "admin /policies 360",
+    "admin Add policy dialog 1440"
+  ],
+  "issues": [],
+  "manual": [
+    {
+      "screen": "public /login 1440",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "nodes": [
+        {
+          "target": [
+            ".brand"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "target": [
+            "h2"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "target": [
+            ".auth-title > p"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        }
+      ]
+    },
+    {
+      "screen": "public /login 360",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "nodes": [
+        {
+          "target": [
+            ".brand"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        }
+      ]
+    },
+    {
+      "screen": "public /signup 1440",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "nodes": [
+        {
+          "target": [
+            ".brand"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "target": [
+            "h2"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "target": [
+            "p"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        }
+      ]
+    },
+    {
+      "screen": "public /signup 360",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "nodes": [
+        {
+          "target": [
+            ".brand"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        }
+      ]
+    },
+    {
+      "screen": "public /forgot 1440",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "nodes": [
+        {
+          "target": [
+            ".brand"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "target": [
+            "h2"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "target": [
+            "p"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        }
+      ]
+    },
+    {
+      "screen": "public /forgot 360",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "nodes": [
+        {
+          "target": [
+            ".brand"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        }
+      ]
+    },
+    {
+      "screen": "public /reset 1440",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "nodes": [
+        {
+          "target": [
+            ".brand"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "target": [
+            "h2"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "target": [
+            "p"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        }
+      ]
+    },
+    {
+      "screen": "public /reset 360",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "nodes": [
+        {
+          "target": [
+            ".brand"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        }
+      ]
+    },
+    {
+      "screen": "public /verify 1440",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "nodes": [
+        {
+          "target": [
+            ".brand"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "target": [
+            "h2"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "target": [
+            "p"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        }
+      ]
+    },
+    {
+      "screen": "public /verify 360",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "nodes": [
+        {
+          "target": [
+            ".brand"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        }
+      ]
+    },
+    {
+      "screen": "public /invite 1440",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "nodes": [
+        {
+          "target": [
+            ".brand"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "target": [
+            "h2"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "target": [
+            "p"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        }
+      ]
+    },
+    {
+      "screen": "public /invite 360",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "nodes": [
+        {
+          "target": [
+            ".brand"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        }
+      ]
+    },
+    {
+      "screen": "customer /new 1440",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "nodes": [
+        {
+          "target": [
+            "textarea"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+        }
+      ]
+    },
+    {
+      "screen": "customer /new 360",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "nodes": [
+        {
+          "target": [
+            "textarea"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+        }
+      ]
+    },
+    {
+      "screen": "customer /tickets/1 1440",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "nodes": [
+        {
+          "target": [
+            "textarea"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+        }
+      ]
+    },
+    {
+      "screen": "customer /tickets/1 360",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "nodes": [
+        {
+          "target": [
+            "textarea"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+        }
+      ]
+    },
+    {
+      "screen": "customer /profile 1440",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "nodes": [
+        {
+          "target": [
+            ".profile-monogram"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
+        },
+        {
+          "target": [
+            "h2"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
+        },
+        {
+          "target": [
+            ".profile-heading > .actions"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
+        },
+        {
+          "target": [
+            ".actions > span"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
+        },
+        {
+          "target": [
+            "form > h3"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "target": [
+            "label"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "target": [
+            ".profile-email > span"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "target": [
+            "section:nth-child(1) > h3"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "target": [
+            "section:nth-child(1) > a[title=\"My tickets\"][href$=\"tickets\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "target": [
+            "a[title=\"My tickets\"][href$=\"tickets\"] > b"
+          ],
+          "why": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "target": [
+            "a[title=\"Upcoming dates\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "target": [
+            "a[title=\"Upcoming dates\"] > b"
+          ],
+          "why": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "target": [
+            "section:nth-child(2) > .line > h3"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "target": [
+            "p"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "target": [
+            ".session-panel > h3"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "target": [
+            ".actions > .btn[aria-label=\"Log out\"][title=\"Log out\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        }
+      ]
+    },
+    {
+      "screen": "customer /profile 360",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "nodes": [
+        {
+          "target": [
+            ".profile-monogram"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
+        },
+        {
+          "target": [
+            "h2"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
+        },
+        {
+          "target": [
+            ".profile-heading > .actions"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
+        },
+        {
+          "target": [
+            ".actions > span"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
+        },
+        {
+          "target": [
+            "form > h3"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "target": [
+            "label"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "target": [
+            ".profile-email > span"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "target": [
+            "section:nth-child(1) > h3"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "target": [
+            "section:nth-child(1) > a[title=\"My tickets\"][href$=\"tickets\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "target": [
+            "a[title=\"My tickets\"][href$=\"tickets\"] > b"
+          ],
+          "why": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "target": [
+            "a[title=\"Upcoming dates\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "target": [
+            "a[title=\"Upcoming dates\"] > b"
+          ],
+          "why": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "target": [
+            "section:nth-child(2) > .line > h3"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "target": [
+            "p"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "target": [
+            ".session-panel > h3"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "target": [
+            ".actions > .btn[aria-label=\"Log out\"][title=\"Log out\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        }
+      ]
+    },
+    {
+      "screen": "customer /analytics 1440",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "nodes": [
+        {
+          "target": [
+            "tspan[x=\"99.21428571428577\"][dy=\"0.71em\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "target": [
+            "tspan[x=\"231.64285714285717\"][dy=\"0.71em\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "target": [
+            "tspan[x=\"364.0714285714286\"][dy=\"0.71em\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "target": [
+            "tspan[x=\"496.5\"][dy=\"0.71em\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "target": [
+            "tspan[x=\"628.9285714285714\"][dy=\"0.71em\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "target": [
+            "tspan[x=\"761.3571428571428\"][dy=\"0.71em\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "target": [
+            "tspan[x=\"893.7857142857141\"][dy=\"0.71em\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "target": [
+            "text[text-anchor=\"end\"][y=\"225\"][x=\"25\"] > tspan[dy=\"0.355em\"][x=\"25\"]"
+          ],
+          "why": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "target": [
+            "text[text-anchor=\"end\"][y=\"170\"][x=\"25\"] > tspan[dy=\"0.355em\"][x=\"25\"]"
+          ],
+          "why": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "target": [
+            "text[y=\"115\"] > tspan[dy=\"0.355em\"][x=\"25\"]"
+          ],
+          "why": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "target": [
+            "text[y=\"60\"] > tspan[dy=\"0.355em\"][x=\"25\"]"
+          ],
+          "why": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "target": [
+            "text[y=\"9.296875\"] > tspan[dy=\"0.355em\"][x=\"25\"]"
+          ],
+          "why": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        }
+      ]
+    },
+    {
+      "screen": "customer /analytics 360",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "nodes": [
+        {
+          "target": [
+            "tspan[x=\"51\"][dy=\"0.71em\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "target": [
+            "tspan[x=\"87\"][dy=\"0.71em\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "target": [
+            "tspan[x=\"123\"][dy=\"0.71em\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "target": [
+            "tspan[x=\"159\"][dy=\"0.71em\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "target": [
+            "tspan[x=\"195\"][dy=\"0.71em\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "target": [
+            "tspan[x=\"231\"][dy=\"0.71em\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "target": [
+            "tspan[x=\"267\"][dy=\"0.71em\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "target": [
+            "text[text-anchor=\"end\"][y=\"225\"][x=\"25\"] > tspan[dy=\"0.355em\"][x=\"25\"]"
+          ],
+          "why": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "target": [
+            "text[text-anchor=\"end\"][y=\"170\"][x=\"25\"] > tspan[dy=\"0.355em\"][x=\"25\"]"
+          ],
+          "why": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "target": [
+            "text[y=\"115\"] > tspan[dy=\"0.355em\"][x=\"25\"]"
+          ],
+          "why": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "target": [
+            "text[y=\"60\"] > tspan[dy=\"0.355em\"][x=\"25\"]"
+          ],
+          "why": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "target": [
+            "text[y=\"9.296875\"] > tspan[dy=\"0.355em\"][x=\"25\"]"
+          ],
+          "why": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        }
+      ]
+    },
+    {
+      "screen": "agent /tickets/4 1440",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "nodes": [
+        {
+          "target": [
+            "textarea"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+        }
+      ]
+    },
+    {
+      "screen": "agent /tickets/4 360",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "nodes": [
+        {
+          "target": [
+            "textarea"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+        }
+      ]
+    },
+    {
+      "screen": "admin /overview 1440",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "nodes": [
+        {
+          "target": [
+            "tspan[x=\"78.85714285714286\"][dy=\"0.71em\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "target": [
+            "tspan[x=\"166.57142857142856\"][dy=\"0.71em\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "target": [
+            "tspan[x=\"254.28571428571428\"][dy=\"0.71em\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "target": [
+            "tspan[x=\"341.99999999999994\"][dy=\"0.71em\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "target": [
+            "tspan[x=\"429.71428571428567\"][dy=\"0.71em\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "target": [
+            "tspan[x=\"517.4285714285714\"][dy=\"0.71em\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "target": [
+            "tspan[x=\"605.1428571428571\"][dy=\"0.71em\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "target": [
+            "text[text-anchor=\"end\"][y=\"185\"][x=\"27\"] > tspan[dy=\"0.355em\"][x=\"27\"]"
+          ],
+          "why": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "target": [
+            "text[text-anchor=\"end\"][y=\"140\"][x=\"27\"] > tspan[dy=\"0.355em\"][x=\"27\"]"
+          ],
+          "why": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "target": [
+            "text[y=\"95\"] > tspan[dy=\"0.355em\"][x=\"27\"]"
+          ],
+          "why": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "target": [
+            "text[y=\"50\"] > tspan[dy=\"0.355em\"][x=\"27\"]"
+          ],
+          "why": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "target": [
+            "text[y=\"12.3984375\"] > tspan[dy=\"0.355em\"][x=\"27\"]"
+          ],
+          "why": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        }
+      ]
+    },
+    {
+      "screen": "admin /overview 360",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "nodes": [
+        {
+          "target": [
+            "tspan[x=\"53.35714285714286\"][dy=\"0.71em\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "target": [
+            "tspan[x=\"126.78571428571429\"][dy=\"0.71em\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "target": [
+            "tspan[x=\"200.21428571428572\"][dy=\"0.71em\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "target": [
+            "tspan[x=\"273.6428571428571\"][dy=\"0.71em\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "target": [
+            "text[text-anchor=\"end\"][y=\"185\"] > tspan[dy=\"0.355em\"]"
+          ],
+          "why": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "target": [
+            "text[text-anchor=\"end\"][y=\"140\"] > tspan[dy=\"0.355em\"]"
+          ],
+          "why": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "target": [
+            "text[y=\"95\"] > tspan[dy=\"0.355em\"]"
+          ],
+          "why": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "target": [
+            "text[y=\"50\"] > tspan[dy=\"0.355em\"]"
+          ],
+          "why": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "target": [
+            "text[y=\"12.3984375\"] > tspan[dy=\"0.355em\"]"
+          ],
+          "why": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        }
+      ]
+    },
+    {
+      "screen": "admin /analytics 1440",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "nodes": [
+        {
+          "target": [
+            "tspan[x=\"86.16666666666667\"][dy=\"0.71em\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "target": [
+            "tspan[x=\"147.56666666666663\"][dy=\"0.71em\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "target": [
+            "tspan[x=\"208.96666666666664\"][dy=\"0.71em\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "target": [
+            "tspan[x=\"270.3666666666667\"][dy=\"0.71em\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "target": [
+            "tspan[x=\"331.76666666666665\"][dy=\"0.71em\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "target": [
+            "tspan[x=\"393.16666666666663\"][dy=\"0.71em\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "target": [
+            "tspan[x=\"454.56666666666666\"][dy=\"0.71em\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "target": [
+            "tspan[x=\"515.9666666666666\"][dy=\"0.71em\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "target": [
+            "tspan[x=\"577.3666666666667\"][dy=\"0.71em\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "target": [
+            "tspan[x=\"638.6015625\"][dy=\"0.71em\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "target": [
+            ".recharts-cartesian-axis-tick-label.recharts-layer:nth-child(1) > text[text-anchor=\"end\"][x=\"27\"][width=\"30\"] > tspan[dy=\"0.355em\"][x=\"27\"]"
+          ],
+          "why": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "target": [
+            "text[text-anchor=\"end\"][y=\"140\"][x=\"27\"] > tspan[dy=\"0.355em\"][x=\"27\"]"
+          ],
+          "why": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "target": [
+            "text[y=\"95\"] > tspan[dy=\"0.355em\"][x=\"27\"]"
+          ],
+          "why": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "target": [
+            "text[y=\"50\"] > tspan[dy=\"0.355em\"][x=\"27\"]"
+          ],
+          "why": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "target": [
+            "text[y=\"12.3984375\"] > tspan[dy=\"0.355em\"][x=\"27\"]"
+          ],
+          "why": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        }
+      ]
+    },
+    {
+      "screen": "admin /analytics 360",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "nodes": [
+        {
+          "target": [
+            "tspan[x=\"39.28333333333333\"][dy=\"0.71em\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "target": [
+            "tspan[x=\"99.25\"][dy=\"0.71em\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "target": [
+            "tspan[x=\"159.21666666666667\"][dy=\"0.71em\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "target": [
+            "tspan[x=\"219.18333333333334\"][dy=\"0.71em\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "target": [
+            "tspan[x=\"281.6015625\"][dy=\"0.71em\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+        },
+        {
+          "target": [
+            "text[text-anchor=\"end\"][y=\"185\"] > tspan[dy=\"0.355em\"]"
+          ],
+          "why": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "target": [
+            "text[text-anchor=\"end\"][y=\"140\"] > tspan[dy=\"0.355em\"]"
+          ],
+          "why": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "target": [
+            "text[y=\"95\"] > tspan[dy=\"0.355em\"]"
+          ],
+          "why": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "target": [
+            "text[y=\"50\"] > tspan[dy=\"0.355em\"]"
+          ],
+          "why": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "target": [
+            "text[y=\"12.3984375\"] > tspan[dy=\"0.355em\"]"
+          ],
+          "why": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        }
+      ]
+    },
+    {
+      "screen": "admin /gaps 1440",
+      "rule": "th-has-data-cells",
+      "impact": "serious",
+      "nodes": [
+        {
+          "target": [
+            "table"
+          ],
+          "why": "Fix all of the following:\n  Table data cells are missing or empty"
+        }
+      ]
+    },
+    {
+      "screen": "admin /gaps 360",
+      "rule": "th-has-data-cells",
+      "impact": "serious",
+      "nodes": [
+        {
+          "target": [
+            "table"
+          ],
+          "why": "Fix all of the following:\n  Table data cells are missing or empty"
+        }
+      ]
+    },
+    {
+      "screen": "admin /company 1440",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "nodes": [
+        {
+          "target": [
+            "textarea[rows=\"5\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+        },
+        {
+          "target": [
+            "textarea[name=\"verifyMail\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+        },
+        {
+          "target": [
+            "textarea[name=\"inviteMail\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+        },
+        {
+          "target": [
+            "textarea[name=\"resetMail\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+        }
+      ]
+    },
+    {
+      "screen": "admin /company 360",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "nodes": [
+        {
+          "target": [
+            "textarea[rows=\"5\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+        },
+        {
+          "target": [
+            "textarea[name=\"verifyMail\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+        },
+        {
+          "target": [
+            "textarea[name=\"inviteMail\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+        },
+        {
+          "target": [
+            "textarea[name=\"resetMail\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+        }
+      ]
+    },
+    {
+      "screen": "admin /settings 1440",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "nodes": [
+        {
+          "target": [
+            "textarea"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+        }
+      ]
+    },
+    {
+      "screen": "admin /settings 360",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "nodes": [
+        {
+          "target": [
+            "textarea"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+        }
+      ]
+    },
+    {
+      "screen": "admin /embed 1440",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "nodes": [
+        {
+          "target": [
+            "textarea[name=\"origins\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+        },
+        {
+          "target": [
+            "textarea[readonly=\"\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+        }
+      ]
+    },
+    {
+      "screen": "admin /embed 360",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "nodes": [
+        {
+          "target": [
+            "textarea[name=\"origins\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+        },
+        {
+          "target": [
+            "textarea[readonly=\"\"]"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+        }
+      ]
+    },
+    {
+      "screen": "admin /policies 360",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "nodes": [
+        {
+          "target": [
+            "#sick > p"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+        }
+      ]
+    },
+    {
+      "screen": "admin Add policy dialog 1440",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "nodes": [
+        {
+          "target": [
+            ".line > h2"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+        },
+        {
+          "target": [
+            "textarea"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+        }
+      ]
+    }
+  ],
+  "keyboard": [
+    "Search and navigate to calendar",
+    "Mobile navigation open and close",
+    "Policy dialog focus containment and return"
+  ]
+}

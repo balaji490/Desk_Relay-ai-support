@@ -1,0 +1,212 @@
+{
+  "GET /api/files/{i} 200": [
+    "controls"
+  ],
+  "GET /api/health 200": [
+    "qa",
+    "screenshots",
+    "controls",
+    "live-chat",
+    "portal",
+    "e2e",
+    "metrics",
+    "accessibility"
+  ],
+  "GET /api/me 200": [
+    "qa",
+    "screenshots",
+    "controls",
+    "live-chat",
+    "portal",
+    "e2e",
+    "metrics",
+    "accessibility"
+  ],
+  "GET /api/state 200": [
+    "qa",
+    "screenshots",
+    "controls",
+    "live-chat",
+    "portal",
+    "e2e",
+    "metrics",
+    "accessibility"
+  ],
+  "GET /assets/* 200": [
+    "qa",
+    "screenshots",
+    "controls",
+    "live-chat",
+    "portal",
+    "e2e",
+    "metrics",
+    "accessibility"
+  ],
+  "GET /assets/* 206": [
+    "e2e"
+  ],
+  "GET /assets/* 304": [
+    "screenshots",
+    "controls",
+    "live-chat",
+    "accessibility"
+  ],
+  "GET /widget 200": [
+    "qa",
+    "screenshots",
+    "controls",
+    "e2e",
+    "accessibility"
+  ],
+  "GET /{path:path} 200": [
+    "qa",
+    "screenshots",
+    "controls",
+    "live-chat",
+    "portal",
+    "e2e",
+    "metrics",
+    "accessibility"
+  ],
+  "POST /api/active 200": [
+    "qa"
+  ],
+  "POST /api/addPolicy 200": [
+    "portal"
+  ],
+  "POST /api/announce 200": [
+    "portal"
+  ],
+  "POST /api/article 200": [
+    "qa"
+  ],
+  "POST /api/chat 200": [
+    "controls",
+    "e2e"
+  ],
+  "POST /api/chat-stream 200": [
+    "qa",
+    "screenshots",
+    "controls",
+    "live-chat",
+    "portal",
+    "e2e"
+  ],
+  "POST /api/company 200": [
+    "qa"
+  ],
+  "POST /api/delete 200": [
+    "qa"
+  ],
+  "POST /api/deletePolicy 200": [
+    "portal"
+  ],
+  "POST /api/forgot 200": [
+    "qa"
+  ],
+  "POST /api/index 200": [
+    "qa"
+  ],
+  "POST /api/invite 200": [
+    "qa"
+  ],
+  "POST /api/inviteStaff 200": [
+    "qa",
+    "e2e"
+  ],
+  "POST /api/login 200": [
+    "qa",
+    "screenshots",
+    "controls",
+    "portal",
+    "e2e",
+    "metrics",
+    "accessibility"
+  ],
+  "POST /api/logout 200": [
+    "qa",
+    "screenshots",
+    "controls",
+    "e2e"
+  ],
+  "POST /api/logoutAll 200": [
+    "controls",
+    "e2e"
+  ],
+  "POST /api/models 200": [
+    "qa",
+    "screenshots",
+    "e2e",
+    "accessibility"
+  ],
+  "POST /api/publish 200": [
+    "qa"
+  ],
+  "POST /api/rate 200": [
+    "qa",
+    "controls",
+    "e2e"
+  ],
+  "POST /api/read 200": [
+    "qa",
+    "portal"
+  ],
+  "POST /api/reminder 200": [
+    "qa",
+    "live-chat"
+  ],
+  "POST /api/removeReminder 200": [
+    "live-chat"
+  ],
+  "POST /api/reply 200": [
+    "qa",
+    "e2e"
+  ],
+  "POST /api/reset 200": [
+    "qa"
+  ],
+  "POST /api/role 200": [
+    "qa"
+  ],
+  "POST /api/settings 200": [
+    "qa"
+  ],
+  "POST /api/signup 200": [
+    "live-chat",
+    "e2e"
+  ],
+  "POST /api/suggest 200": [
+    "qa",
+    "screenshots",
+    "e2e"
+  ],
+  "POST /api/ticket 200": [
+    "qa",
+    "controls",
+    "e2e"
+  ],
+  "POST /api/ticket 422": [
+    "qa"
+  ],
+  "POST /api/update 200": [
+    "qa",
+    "controls"
+  ],
+  "POST /api/verify 200": [
+    "live-chat",
+    "e2e"
+  ],
+  "POST /api/widget 200": [
+    "qa"
+  ],
+  "WEBSOCKET /api/events accepted": [
+    "qa",
+    "screenshots",
+    "controls",
+    "live-chat",
+    "portal",
+    "e2e",
+    "metrics",
+    "accessibility"
+  ]
+}

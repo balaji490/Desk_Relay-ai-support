@@ -1,0 +1,102 @@
+[
+  {
+    "suite": "inventory",
+    "status": "PASS",
+    "seconds": 0.61
+  },
+  {
+    "suite": "build",
+    "status": "PASS",
+    "seconds": 20.47
+  },
+  {
+    "suite": "qa",
+    "status": "PASS",
+    "seconds": 191.16
+  },
+  {
+    "suite": "benchmark-ui",
+    "status": "FAIL",
+    "seconds": 73.04
+  },
+  {
+    "suite": "screenshots",
+    "status": "PASS",
+    "seconds": 85.64
+  },
+  {
+    "suite": "controls",
+    "status": "PASS",
+    "seconds": 28.61
+  },
+  {
+    "suite": "live-chat",
+    "status": "PASS",
+    "seconds": 54.57
+  },
+  {
+    "suite": "portal",
+    "status": "PASS",
+    "seconds": 33.42
+  },
+  {
+    "suite": "e2e",
+    "status": "PASS",
+    "seconds": 23.64
+  },
+  {
+    "suite": "pytest",
+    "status": "PASS",
+    "seconds": 61.16
+  },
+  {
+    "suite": "model",
+    "status": "PASS",
+    "seconds": 23.38
+  },
+  {
+    "suite": "benchmark",
+    "status": "PASS",
+    "seconds": 16.45
+  },
+  {
+    "suite": "vitest",
+    "status": "PASS",
+    "seconds": 6.76
+  },
+  {
+    "suite": "node",
+    "status": "PASS",
+    "seconds": 0.23
+  },
+  {
+    "suite": "typescript",
+    "status": "PASS",
+    "seconds": 5.74
+  },
+  {
+    "suite": "eslint",
+    "status": "PASS",
+    "seconds": 9.66
+  },
+  {
+    "suite": "scan",
+    "status": "PASS",
+    "seconds": 2.3
+  },
+  {
+    "suite": "metrics",
+    "status": "PASS",
+    "seconds": 12.68
+  },
+  {
+    "suite": "accessibility",
+    "status": "PASS",
+    "seconds": 88.96
+  },
+  {
+    "suite": "push",
+    "status": "FAIL",
+    "seconds": 12.87
+  }
+]

@@ -18,9 +18,9 @@ if not exist ".model-env\Scripts\python.exe" (
   )
   if errorlevel 1 goto error
 )
-".model-env\Scripts\python.exe" -m pip install -r training\requirements.txt
+".model-env\Scripts\python.exe" -m pip install -r backend\training\requirements.txt
 if errorlevel 1 goto error
-".model-env\Scripts\python.exe" training\finetune.py
+".model-env\Scripts\python.exe" backend\training\finetune.py
 if errorlevel 1 goto error
 echo Training finished. The local adapter is ready.
 call start-relay.cmd

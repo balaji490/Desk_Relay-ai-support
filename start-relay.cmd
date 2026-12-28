@@ -6,5 +6,5 @@ if not exist ".venv\Scripts\python.exe" (
   pause
   exit /b 1
 )
-".venv\Scripts\python.exe" launch.py --open
+".venv\Scripts\python.exe" backend\launch.py --open
 if errorlevel 1 pause

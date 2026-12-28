@@ -1,10 +1,16 @@
 node_modules/
+local-web/
 .wheels/
 .venv/
 dist/
 *.db*
 .env
+.env.*
+!.env.example
+.local/
 *.local*
+!Dockerfile.local
+!scripts/env.local.ps1
 __pycache__/
 .pytest_cache/
 screens/
@@ -12,4 +18,5 @@ screens/
 *.zip
 
 .model-env/
-training/weights/
+backend/training/weights/
+.runtime/

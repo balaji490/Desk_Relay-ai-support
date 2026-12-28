@@ -1,9 +1,16 @@
 .env
+.env.*
+**/.env
+**/.env.*
+.local/
+!local-web/
 .git
 .venv
 .wheels
-node_modules
-dist
+**/node_modules
+**/dist
+**/__pycache__
+**/.pytest_cache
 *.local*
 *.log
 *.db*
@@ -11,4 +18,10 @@ screens
 *.zip
 
 .model-env/
-training/weights/
+backend/training/weights/
+.runtime/
+docs/qa/
+failed.local.png
+TEST_REPORT.md
+**/*.pem
+**/*.key

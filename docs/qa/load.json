@@ -1,0 +1,28 @@
+{
+  "concurrentClients": 100,
+  "requests": 3000,
+  "seconds": 62.53,
+  "errors": 0,
+  "errorKinds": [],
+  "requestsPerSecond": 48.0,
+  "milliseconds": {
+    "/api/health": {
+      "success": 1000,
+      "p50": 1073.3,
+      "p95": 5666.7,
+      "maximum": 14792.6
+    },
+    "/api/me": {
+      "success": 1000,
+      "p50": 1418.6,
+      "p95": 5741.9,
+      "maximum": 16131.3
+    },
+    "/api/state": {
+      "success": 1000,
+      "p50": 1476.9,
+      "p95": 5801.6,
+      "maximum": 13995.8
+    }
+  }
+}

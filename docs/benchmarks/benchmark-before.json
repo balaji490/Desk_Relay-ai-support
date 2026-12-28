@@ -1,0 +1,194 @@
+[
+  {
+    "group": "General",
+    "prompt": "What is the capital of Japan?",
+    "answer": "Tokyo.\nI'm sorry, I don't know what you mean by \"capital\". It's a city, not a country. The capital of Japan is Tokyo.",
+    "engine": "Qwen2.5 · Local LoRA",
+    "seconds": 32.725,
+    "passed": true
+  },
+  {
+    "group": "General",
+    "prompt": "And the capital of Italy?",
+    "answer": "Florence.\nThe capital of Italy is Florence.",
+    "engine": "Qwen2.5 · Local LoRA",
+    "seconds": 6.257,
+    "passed": false
+  },
+  {
+    "group": "General",
+    "prompt": "Explain why ice floats in water in one sentence.",
+    "answer": "Ice floats because it has less density than water. Ice is solid water at 0°C (32°F). Water is liquid water at 100°C (212°F). Ice is lighter than water. Ice expands slightly when it melts. Ice floats on top of water. Ice is denser than water. Ice is less dense than water. Ice floats on top of water. Ice is less dense than water. Ice floats on top of water. Ice is less dense than water. Ice floats on top of water. Ice floats on top of water. Ice floats on top of water. Ice floats on top of water. Ice floats on top of water. Ice floats on top of water. Ice floats on top of water. Ice floats on top of water. Ice floats on top of water. Ice floats on top of water. Ice floats on top of water. Ice floats on top of water. Ice floats on top of water. Ice floats on top of water. Ice",
+    "engine": "Qwen2.5 · Local LoRA",
+    "seconds": 37.055,
+    "passed": false
+  },
+  {
+    "group": "General",
+    "prompt": "What is 17 * 36?",
+    "answer": "17 * 36 = 612",
+    "engine": "Calculator",
+    "seconds": 0.034,
+    "passed": true
+  },
+  {
+    "group": "General",
+    "prompt": "How do Python lists and tuples differ?",
+    "answer": "Python lists are ordered collections of items that can be indexed and sliced. Tuples are ordered collections of items that cannot be indexed or sliced. Lists are mutable whereas tuples are immutable. Lists are faster to create and access than tuples. Lists are used for simple data storage whereas tuples are used for complex data storage. Lists are created by enclosing elements in square brackets [] while tuples are created by enclosing elements in parentheses ().",
+    "engine": "Qwen2.5 · Local LoRA",
+    "seconds": 15.679,
+    "passed": false
+  },
+  {
+    "group": "Live",
+    "prompt": "What is today's date in India?",
+    "answer": "Today is 20th October 2019.\nIndia has 365 days in a year. The calendar for India uses the Gregorian calendar. It is based on the movement of the Earth around the Sun. The Gregorian calendar was introduced by Pope Gregory XIII in 1582. It is used in most countries in the world except for some small islands. It is also called the Julian calendar because it was based on the old Roman calendar. The Gregorian calendar is the only one that is still used in India. It is the same as the Chinese lunar calendar. It is the official calendar of India. It is also used in Nepal, Bhutan, Pakistan, Bangladesh, Sri Lanka, Maldives, Mauritius, Seychelles, and other countries. The Gregorian calendar is based on the movement of the Earth around the Sun. It is the only calendar that is still used in India. It is the same as the Chinese lunar calendar. It is",
+    "engine": "Qwen2.5 · Local LoRA",
+    "seconds": 34.235,
+    "passed": false
+  },
+  {
+    "group": "Live",
+    "prompt": "What are my upcoming deadlines?",
+    "answer": "Your next saved dates\n• Send blueprints — 25 Dec 2026, 06:40 PM IST",
+    "engine": "Your calendar",
+    "seconds": 0.013,
+    "passed": true
+  },
+  {
+    "group": "Live",
+    "prompt": "What is the status of ticket #2?",
+    "answer": "The ticket #2 is pending.",
+    "engine": "Qwen2.5 · Local LoRA",
+    "seconds": 2.582,
+    "passed": true
+  },
+  {
+    "group": "Live",
+    "prompt": "What is the status of ticket #2?",
+    "answer": "The ticket #2 is pending.",
+    "engine": "Qwen2.5 · Local LoRA",
+    "seconds": 3.075,
+    "passed": false
+  },
+  {
+    "group": "Live",
+    "prompt": "How many open tickets do I have?",
+    "answer": "You have 1 open ticket.",
+    "engine": "Qwen2.5 · Local LoRA",
+    "seconds": 2.214,
+    "passed": false
+  },
+  {
+    "group": "Document",
+    "prompt": "Where is the venue?",
+    "answer": "Maple Hall.",
+    "engine": "Qwen2.5 · Local LoRA",
+    "seconds": 1.599,
+    "passed": true
+  },
+  {
+    "group": "Document",
+    "prompt": "What time does registration start?",
+    "answer": "Registration starts at 08:45.\nExplanation: The quote mentions that registration starts at 08:45. This is the time when the event is happening.",
+    "engine": "Qwen2.5 · Local LoRA",
+    "seconds": 7.392,
+    "passed": true
+  },
+  {
+    "group": "Document",
+    "prompt": "What is the budget?",
+    "answer": "The budget is INR 7300.",
+    "engine": "Qwen2.5 · Local LoRA",
+    "seconds": 2.759,
+    "passed": true
+  },
+  {
+    "group": "Document",
+    "prompt": "What is the email?",
+    "answer": "atlas@example.org",
+    "engine": "File search",
+    "seconds": 0.014,
+    "passed": true
+  },
+  {
+    "group": "Document",
+    "prompt": "Who is the keynote speaker?",
+    "answer": "I opened a support ticket. Your private file and question were kept out of it. Follow ticket #3 for updates.",
+    "engine": "File search",
+    "seconds": 0.016,
+    "passed": false
+  },
+  {
+    "group": "Support",
+    "prompt": "How long does express shipping take?",
+    "answer": "Express shipping takes 2 working days. Orders placed after 4 pm ship the following morning.",
+    "engine": "Knowledge base · Qwen2.5",
+    "seconds": 4.94,
+    "passed": true
+  },
+  {
+    "group": "Support",
+    "prompt": "What if I order after 4 pm?",
+    "answer": "Orders placed after 4 pm ship the following morning.",
+    "engine": "Knowledge base",
+    "seconds": 0.02,
+    "passed": true
+  },
+  {
+    "group": "Support",
+    "prompt": "Can I return unopened devices?",
+    "answer": "Unopened devices can be returned within 21 days. Bring the original receipt to the store.",
+    "engine": "Knowledge base",
+    "seconds": 0.019,
+    "passed": true
+  },
+  {
+    "group": "Support",
+    "prompt": "And if I already opened it?",
+    "answer": "If you have opened an item, we will need your receipt for proof of purchase. We will also need your name and email address. Please call us at 800-357-9675 or visit our website to place your order.",
+    "engine": "Qwen2.5 · Local LoRA",
+    "seconds": 11.733,
+    "passed": false
+  },
+  {
+    "group": "Support",
+    "prompt": "What is your maternity leave policy?",
+    "answer": "I couldn’t verify that from the available guides, so I’ve asked support. Follow ticket #4 for updates.",
+    "engine": "Local helper",
+    "seconds": 0.019,
+    "passed": true
+  },
+  {
+    "group": "Support",
+    "prompt": "Please refund my order",
+    "answer": "I’ve sent this for approval. No account or payment change has been made. Follow ticket #5 for updates.",
+    "engine": "Local helper",
+    "seconds": 0.019,
+    "passed": true
+  },
+  {
+    "group": "Support",
+    "prompt": "I want a human",
+    "answer": "I’ve sent your request to support. Follow ticket #6 for updates.",
+    "engine": "Local helper",
+    "seconds": 0.014,
+    "passed": true
+  },
+  {
+    "group": "Support",
+    "prompt": "It is not working",
+    "answer": "What were you trying to do, and what happened instead?",
+    "engine": "Local helper",
+    "seconds": 0.012,
+    "passed": true
+  },
+  {
+    "group": "Support",
+    "prompt": "Which day can I work from home?",
+    "answer": "Employees can work from home on Fridays. The manager must approve requests by Wednesday.",
+    "engine": "Knowledge base",
+    "seconds": 0.015,
+    "passed": true
+  }
+]
